@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>To Proxima Centauri</title><style>.tw1{animation:tw 5s cubic-bezier(.22,1,.36,1) infinite}.tw2{animation:tw 7s cubic-bezier(.22,1,.36,1) -2s infinite}.shm{animation:sh 7s cubic-bezier(.22,1,.36,1) infinite}@keyframes tw{0%,100%{opacity:.55}50%{opacity:1}}@keyframes sh{0%,100%{opacity:.35}50%{opacity:.7}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><line class="shm" x1="168" y1="362" x2="356" y2="142" stroke="#2A2B28" stroke-width="1.5" stroke-dasharray="3 12" stroke-linecap="round"></line>
+<circle class="tw1" cx="150" cy="376" r="18" fill="#111111"></circle>
+<circle cx="150" cy="376" r="7" fill="#F2F0EB"></circle>
+<g stroke="#111111" stroke-width="1.5" opacity=".5"><line x1="150" y1="348" x2="150" y2="340"></line><line x1="150" y1="404" x2="150" y2="412"></line><line x1="122" y1="376" x2="114" y2="376"></line><line x1="178" y1="376" x2="186" y2="376"></line></g>
+<circle class="tw2" cx="372" cy="128" r="12" fill="#D1A06E"></circle>
+<circle cx="372" cy="128" r="4.5" fill="#D1A06E"></circle></g></svg>

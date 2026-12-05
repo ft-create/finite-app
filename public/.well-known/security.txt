@@ -1,0 +1,10 @@
+# Finite — vulnerability disclosure (RFC 9116).
+# Found a security problem in Finite? Email the contact below with what you
+# found and how to reproduce it. You will get an acknowledgement within 5
+# working days. Please do not access other people's records, keep copies of
+# anyone's data, or run tests that degrade the service. Good-faith reports
+# made this way are welcome and will not be pursued.
+Contact: mailto:owner@example.com
+Expires: 2027-10-22T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://finite.example.com/.well-known/security.txt

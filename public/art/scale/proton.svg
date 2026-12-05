@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Proton</title><style>.bd{transform-origin:256px 256px;animation:spin 26s linear infinite}.l1{animation:lb 7s cubic-bezier(.22,1,.36,1) infinite}.l2{animation:lb 7s cubic-bezier(.22,1,.36,1) -2.3s infinite}.l3{animation:lb 7s cubic-bezier(.22,1,.36,1) -4.6s infinite}@keyframes spin{to{transform:rotate(360deg)}}@keyframes lb{0%,100%{opacity:.55}50%{opacity:.9}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><circle class="bd" cx="256" cy="256" r="152" fill="none" stroke="#5E5F5A" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round" opacity=".5"></circle>
+<g class="l l1"><circle cx="294" cy="256" r="76" fill="#8E8F8A" opacity=".13"></circle></g>
+<g class="l l2"><circle cx="236" cy="290" r="82" fill="#8E8F8A" opacity=".11"></circle></g>
+<g class="l l3"><circle cx="242" cy="222" r="72" fill="#5E5F5A" opacity=".17"></circle></g>
+<circle cx="256" cy="256" r="24" fill="#8E8F8A" opacity=".4"></circle></g></svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Earth to Sun — one astronomical unit</title><style>.ph{animation:ph 8s linear infinite}@keyframes ph{0%{transform:translateX(0);opacity:0}6%{opacity:1}92%{transform:translateX(344px);opacity:1}100%{transform:translateX(344px);opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><circle cx="44" cy="256" r="62" fill="#D1A06E" fill-opacity=".06" stroke="#D1A06E" stroke-width="2.5"></circle>
+<g stroke="#D1A06E" stroke-width="2" stroke-linecap="round" opacity=".7"><line x1="106" y1="230" x2="116" y2="226"></line><line x1="110" y1="256" x2="122" y2="256"></line><line x1="106" y1="282" x2="116" y2="286"></line><line x1="96" y1="208" x2="104" y2="200"></line><line x1="96" y1="304" x2="104" y2="312"></line></g>
+<line x1="122" y1="256" x2="450" y2="256" stroke="#3A4150" stroke-width="2"></line>
+<path d="M276,246 L286,256 L276,266 M296,246 L286,256 L296,266" fill="none" stroke="#2A2B28" stroke-width="2"></path>
+<circle cx="462" cy="256" r="7" fill="none" stroke="#111111" stroke-width="2.5"></circle>
+<circle class="ph" cx="118" cy="256" r="4" fill="#F2F0EB"></circle></g></svg>

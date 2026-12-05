@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy — Finite</title>
+<meta name="description" content="What Finite stores, where it lives, who can see it, and how to delete it.">
+<meta name="theme-color" content="#BDBEB9">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="icon" type="image/svg+xml" href="./icons/finite-allotment.svg?v=allotment">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/finite-allotment-32.png?v=allotment">
+<link rel="icon" sizes="48x48" href="./favicon.ico?v=allotment">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/finite-allotment-apple-touch-180.png">
+
+<!--
+  A static, JavaScript-free copy of Finite's privacy policy.
+
+  It exists because the in-app version lives at #privacy, and a hash route
+  is only reachable after the app boots and reads location.hash. A reader
+  who does not run JavaScript — including an automated reviewer — lands on
+  the app's front page and never sees a word of this. Google's OAuth brand
+  verification is exactly such a reader, and a privacy link that resolves
+  to a landing page is a good way to have a submission rejected without
+  ever being told why.
+
+  So: no scripts, no fonts that must load before text is legible, no
+  framework. Everything below renders from the HTML alone.
+
+  Keep it in step with the `privacyRows` array in index.html. The six
+  summary lines below say the same things, at the same length or longer.
+-->
+<style>
+  :root {
+    --ink: #111111; --body: #2A2B28; --muted: #3B3C39; --dim: #3F403C;
+    --bg: #BDBEB9; --card: #C7C8C3; --line: #A8A9A4; --edge: #9C9D98;
+    --accent: #111111;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: var(--bg); color: var(--body);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 15px; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: clamp(40px,7vh,72px) clamp(20px,5vw,40px) clamp(56px,10vh,104px); }
+  a { color: var(--accent); }
+  a:focus-visible, .home:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .eyebrow { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  h1 {
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    font-weight: 400; font-size: clamp(28px,5vw,34px); line-height: 1.14;
+    color: var(--ink); margin: 0 0 14px;
+  }
+  h2 {
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    font-weight: 400; font-size: 21px; line-height: 1.25;
+    color: var(--ink); margin: 40px 0 12px;
+  }
+  p { margin: 0 0 14px; max-width: 64ch; }
+  ul { margin: 0 0 14px; padding-left: 20px; max-width: 64ch; }
+  li { margin-bottom: 8px; }
+  .lede { color: var(--muted); }
+  .summary { list-style: none; padding: 0; margin: 24px 0 8px; border-top: 1px solid var(--line); }
+  .summary li { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .summary b, li b { color: var(--ink); font-weight: 600; }
+  .panel { background: #D1D2CD; border: 1px solid var(--edge); border-radius: 20px; padding: 22px 24px; margin: 32px 0; }
+  .foot { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+  .home { display: inline-block; margin-bottom: 28px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .home:hover { color: var(--ink); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <a class="home" href="./">&larr; Finite</a>
+
+  <h1>Private, and quiet about it</h1>
+  <p class="lede">What Finite keeps, where, and who can see it.</p>
+
+  <ul class="summary">
+    <li><b>Private access.</b> Approval-only when optional cloud sync is configured: Finite then opens for a Google account its owner has approved, and needs a connection to confirm that approval. With no cloud configured, the copy on this device opens with no account.</li>
+    <li><b>Private sync.</b> Your logged time, weeks, committed time, profile, reflections and preferences sync to your own account and this device. Only you can read them.</li>
+    <li><b>Never in a URL.</b> No personal value appears in a link, a page title or a social preview.</li>
+    <li><b>No analytics.</b> No analytics or advertising code is loaded. Nothing you enter is attached to an event.</li>
+    <li><b>Encryption.</b> Encrypted in transit and at rest by Google Cloud. Finite claims nothing beyond that.</li>
+    <li><b>Deletion.</b> Delete everything erases your account, your cloud copy and this device in one step.</li>
+  </ul>
+
+  <h2>What Finite holds</h2>
+  <p>Kept on this device and in your private account. Nothing is written until you change something.</p>
+  <ul>
+    <li>Date of birth, height and weight.</li>
+    <li>Lifestyle answers: movement, food, tobacco, sleep, alcohol, metabolic health, weight trajectory.</li>
+    <li>Committed time: usual work hours per week, sleep per night and other fixed hours.</li>
+    <li>Weeks: each week's intention, your estimate of hours per bucket, and when you closed it.</li>
+    <li>Reflections: a mood (one of five words), an optional line, or both.</li>
+    <li>Display preferences.</li>
+    <li>Only fields you actually answer are saved. Untouched fields are not stored or uploaded, not even as blanks.</li>
+  </ul>
+
+  <h2>Logged time</h2>
+  <ul>
+    <li>A timed session is kept only when you end it and confirm where it went. An abandoned session is not kept. Hours you add without a timer are kept when you press Keep.</li>
+    <li>Each holds its bucket (Work, Home, Quality time, Fitness, Meditation or Spirituality), start and end, pauses, seconds logged, time zone and an optional one-line note.</li>
+    <li>Work time can also hold a subject you named (study lives under Work). Your subject list (names, when added or archived, last length used) is kept with your preferences.</li>
+    <li>Stored on this device and in your private account, readable by you alone.</li>
+    <li>No streaks, goals, scores or targets. A session is never inferred from anything but your own start and end.</li>
+  </ul>
+
+  <h2>IronCade connection</h2>
+  <ul>
+    <li>Off by default. Nothing is shared until you switch it on in Settings.</li>
+    <li>When on: your Fitness and Meditation sessions (times, seconds logged, bucket, note) and your account email are sent to IronCade as activity minutes.</li>
+    <li>In return, IronCade's fitness and breathwork minutes are shown in Finite.</li>
+    <li>Time in the other four buckets is never sent.</li>
+    <li>Switching it off stops both directions. Delete everything removes your sessions and the connection together.</li>
+  </ul>
+
+  <h2>Your account and access</h2>
+  <ul>
+    <li>Finite is approval-only. You sign in with Google and request access.</li>
+    <li>The owner sees your name and email on that request and approves or declines it.</li>
+    <li>Two short emails, one for the request and one on approval, are sent through the email service Resend.</li>
+    <li>The owner can approve, decline or revoke access, but cannot see your profile, answers or reflections.</li>
+    <li>Google sign-in gives Finite your email address and basic profile only. Finite cannot read your Gmail, Drive, Contacts, Calendar or anything else.</li>
+  </ul>
+  <p>Stored against your account identifier: the answers you entered, your preferences, your reflections, your committed time and weeks, your logged time, and whether IronCade is on.</p>
+  <p>Data is held in Google Cloud Firestore. Security rules restrict every document to its one owner, and are tested automatically before each release.</p>
+
+  <h2>Health information</h2>
+  <p>Some answers are health information. They are treated as the most sensitive thing here.</p>
+  <ul>
+    <li>Visible only to the account that entered it. No sharing, friends list, leaderboard, community or shared collection of any kind.</li>
+    <li>Never sold, licensed, or given to a data broker.</li>
+    <li>Never used to target advertising, market medication or supplements, or inform insurance or employment decisions.</li>
+    <li>Never sent to a third-party analytics service.</li>
+    <li>Never used to train any model.</li>
+  </ul>
+  <p>Finite does not diagnose, predict when anyone will die, or combine your answers into a score. It shows published research beside your answer, with sources.</p>
+
+  <h2>What Finite never collects</h2>
+  <p>Medical records, medication lists, genetic data, reproductive or psychiatric history, or insurance details.</p>
+
+  <h2>Deleting your information</h2>
+  <ul>
+    <li><b>Everything at once.</b> Settings → Delete everything erases your account, cloud data, logged time, weeks, the IronCade connection and this device's copy in one step.</li>
+    <li><b>One reflection.</b> Delete it from Reflections; it is removed from this device and your account.</li>
+    <li><b>By email.</b> Write to the address below and it will be done for you.</li>
+  </ul>
+
+  <h2>Cookies and tracking</h2>
+  <p>No advertising or tracking cookies. Signing in keeps an authentication token in your browser; signing out removes it.</p>
+
+  <h2>Children</h2>
+  <p>Finite is not directed at children and is not intended for anyone under 16.</p>
+
+  <h2>Changes</h2>
+  <p>If what is collected or who can see it changes, this page and the date below will change too.</p>
+
+  <div class="panel">
+    <h2 style="margin-top:0;">Contact</h2>
+    <p style="margin-bottom:0;">Questions, corrections, or a deletion request: <a href="mailto:owner@example.com">owner@example.com</a></p>
+  </div>
+
+  <div class="foot">
+    <p style="margin:0 0 6px;">Finite — <a href="./">finite.example.com</a> · <a href="./terms.html">Terms</a></p>
+    <p style="margin:0;">Last updated 18 October 2026.</p>
+  </div>
+
+</main>
+</body>
+</html>

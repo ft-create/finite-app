@@ -1,0 +1,451 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/brand/**",
+              "components/chrome/**",
+              "components/controls/**",
+              "components/forms/**",
+              "components/prayer/**",
+              "components/surfaces/**",
+              "ui_kits/gul-app/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Instrument Serif|DM Sans))/i]",
+        "message": "Font not provided by the design system. Available: Instrument Serif, DM Sans."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Aperture'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|altitude|rising|shadowRatio|dayFraction|phase|meta|scrubHint|style|key|ref|className|style|children)$/]",
+        "message": "<Aperture> doesn't accept that prop. Declared props: size, altitude, rising, shadowRatio, dayFraction, phase, meta, scrubHint, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AuthModal'] > JSXAttribute > JSXIdentifier[name!=/^(?:open|title|verse|reference|sub|error|onSignIn|onSignUp|onReset|onClose|style|key|ref|className|style|children)$/]",
+        "message": "<AuthModal> doesn't accept that prop. Declared props: open, title, verse, reference, sub, error, onSignIn, onSignUp, onReset, onClose, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|noted|signed|wide|disabled|children|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, noted, signed, wide, disabled, children, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|outline|nav|auth|link)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'outline' | 'nav' | 'auth' | 'link'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|meta|radius|children|style|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: title, meta, radius, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Chip'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|on|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Chip> doesn't accept that prop. Declared props: label, on, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Footer'] > JSXAttribute > JSXIdentifier[name!=/^(?:note|style|key|ref|className|style|children)$/]",
+        "message": "<Footer> doesn't accept that prop. Declared props: note, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GulMark'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|noted|tone|discColor|discRadius|glow|openIndex|style|className|key|ref|className|style|children)$/]",
+        "message": "<GulMark> doesn't accept that prop. Declared props: size, noted, tone, discColor, discRadius, glow, openIndex, style, className."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GulMark'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:cream|ink|mono|brass|night)$/]",
+        "message": "<GulMark> tone must be one of 'cream' | 'ink' | 'mono' | 'brass' | 'night'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InfoCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|style|key|ref|className|style|children)$/]",
+        "message": "<InfoCard> doesn't accept that prop. Declared props: children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Lockup'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|slogan|tone|style|key|ref|className|style|children)$/]",
+        "message": "<Lockup> doesn't accept that prop. Declared props: variant, size, slogan, tone, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Lockup'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:horizontal|stacked)$/]",
+        "message": "<Lockup> variant must be one of 'horizontal' | 'stacked'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Lockup'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:cream|ink)$/]",
+        "message": "<Lockup> tone must be one of 'cream' | 'ink'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MethodOption'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|note|on|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<MethodOption> doesn't accept that prop. Declared props: name, note, on, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MonthDay'] > JSXAttribute > JSXIdentifier[name!=/^(?:day|noted|future|key|ref|className|style|children)$/]",
+        "message": "<MonthDay> doesn't accept that prop. Declared props: day, noted, future."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Nav'] > JSXAttribute > JSXIdentifier[name!=/^(?:links|active|account|onNavigate|onAccount|slogan|style|key|ref|className|style|children)$/]",
+        "message": "<Nav> doesn't accept that prop. Declared props: links, active, account, onNavigate, onAccount, slogan, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Notice'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|style|key|ref|className|style|children)$/]",
+        "message": "<Notice> doesn't accept that prop. Declared props: children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Pill'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|open|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Pill> doesn't accept that prop. Declared props: label, open, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PrayerFlower'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|noted|altitude|night|afternoon|labels|openIndex|style|key|ref|className|style|children)$/]",
+        "message": "<PrayerFlower> doesn't accept that prop. Declared props: size, noted, altitude, night, afternoon, labels, openIndex, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SearchResult'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|tz|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<SearchResult> doesn't accept that prop. Declared props: name, tz, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SegmentedToggleOption'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|label|key|ref|className|style|children)$/]",
+        "message": "<SegmentedToggleOption> doesn't accept that prop. Declared props: value, label."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SunDisc'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|altitude|night|afternoon|style|key|ref|className|style|children)$/]",
+        "message": "<SunDisc> doesn't accept that prop. Declared props: size, altitude, night, afternoon, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|value|onChange|placeholder|type|style|key|ref|className|style|children)$/]",
+        "message": "<TextInput> doesn't accept that prop. Declared props: variant, value, onChange, placeholder, type, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextInput'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:field|search)$/]",
+        "message": "<TextInput> variant must be one of 'field' | 'search'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TimetableRow'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|note|time|altitude|night|noted|now|info|disabled|onToggle|style|key|ref|className|style|children)$/]",
+        "message": "<TimetableRow> doesn't accept that prop. Declared props: name, note, time, altitude, night, noted, now, info, disabled, onToggle, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Verse'] > JSXAttribute > JSXIdentifier[name!=/^(?:translation|reference|variant|style|key|ref|className|style|children)$/]",
+        "message": "<Verse> doesn't accept that prop. Declared props: translation, reference, variant, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Verse'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:band|inset)$/]",
+        "message": "<Verse> variant must be one of 'band' | 'inset'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Aperture": {
+        "replaces": []
+      },
+      "AuthModal": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "Chip": {
+        "replaces": []
+      },
+      "Footer": {
+        "replaces": []
+      },
+      "GulMark": {
+        "replaces": []
+      },
+      "InfoCard": {
+        "replaces": []
+      },
+      "Lockup": {
+        "replaces": []
+      },
+      "MethodOption": {
+        "replaces": []
+      },
+      "MonthDay": {
+        "replaces": []
+      },
+      "Nav": {
+        "replaces": []
+      },
+      "Notice": {
+        "replaces": []
+      },
+      "Pill": {
+        "replaces": []
+      },
+      "PrayerFlower": {
+        "replaces": []
+      },
+      "SearchResult": {
+        "replaces": []
+      },
+      "SegmentedToggleOption": {
+        "replaces": []
+      },
+      "SunDisc": {
+        "replaces": []
+      },
+      "TextInput": {
+        "replaces": []
+      },
+      "TimetableRow": {
+        "replaces": []
+      },
+      "Verse": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-sun",
+      "--bg-card",
+      "--bg-page",
+      "--bg-surface",
+      "--border-card",
+      "--border-control",
+      "--font-display",
+      "--font-ui",
+      "--gul-ramp",
+      "--gul-sun1",
+      "--gul-sun20",
+      "--gul-sun40",
+      "--gul-sun58",
+      "--gul-sun70",
+      "--gul-sun8",
+      "--gul-sunn14",
+      "--gul-sunn22",
+      "--gul-sunn30",
+      "--gul-sunn40",
+      "--gul-sunn5",
+      "--pn-card",
+      "--pn-dawn",
+      "--pn-display",
+      "--pn-dur-dome",
+      "--pn-dur-flare",
+      "--pn-dur-grow",
+      "--pn-dur-heal",
+      "--pn-dur-sun",
+      "--pn-dur-tap",
+      "--pn-dusk",
+      "--pn-ease",
+      "--pn-ease-sun",
+      "--pn-faint",
+      "--pn-gap",
+      "--pn-ink",
+      "--pn-ink-2",
+      "--pn-ink-3",
+      "--pn-label",
+      "--pn-leaf",
+      "--pn-leaf-late",
+      "--pn-lh-body",
+      "--pn-lh-quiet",
+      "--pn-line",
+      "--pn-line-soft",
+      "--pn-line-strong",
+      "--pn-muted",
+      "--pn-night-disc",
+      "--pn-on-line",
+      "--pn-on-text",
+      "--pn-on-tint",
+      "--pn-on-tint-faint",
+      "--pn-on-tint-soft",
+      "--pn-pad-card",
+      "--pn-page",
+      "--pn-page-x",
+      "--pn-pill-line",
+      "--pn-pill-text",
+      "--pn-primary-face",
+      "--pn-r-card",
+      "--pn-r-cell",
+      "--pn-r-hit",
+      "--pn-r-input",
+      "--pn-r-mark",
+      "--pn-r-panel",
+      "--pn-r-pill",
+      "--pn-r-place",
+      "--pn-r-seg",
+      "--pn-r-well",
+      "--pn-sheet-w",
+      "--pn-size-ap",
+      "--pn-size-body",
+      "--pn-size-h2",
+      "--pn-size-h3",
+      "--pn-size-hero",
+      "--pn-size-label",
+      "--pn-size-now",
+      "--pn-size-quote",
+      "--pn-size-row",
+      "--pn-size-tip",
+      "--pn-size-title",
+      "--pn-size-ui",
+      "--pn-stagger",
+      "--pn-stem",
+      "--pn-sun",
+      "--pn-sun-high",
+      "--pn-sun-pale",
+      "--pn-surface",
+      "--pn-tap",
+      "--pn-today-w",
+      "--pn-track-label",
+      "--pn-track-meta",
+      "--pn-track-tip",
+      "--pn-track-wordmark",
+      "--pn-ui",
+      "--pn-void",
+      "--pn-wilt",
+      "--pn-wilt-line",
+      "--pn-wilt-text",
+      "--state-noted",
+      "--text-body",
+      "--text-faint",
+      "--text-label",
+      "--text-muted",
+      "--text-prose",
+      "--text-title"
+    ],
+    "tokenKinds": {
+      "--pn-void": "color",
+      "--pn-page": "color",
+      "--pn-surface": "color",
+      "--pn-card": "color",
+      "--pn-line": "color",
+      "--pn-line-soft": "color",
+      "--pn-line-strong": "color",
+      "--pn-sun": "color",
+      "--pn-sun-high": "color",
+      "--pn-sun-pale": "color",
+      "--pn-dusk": "color",
+      "--pn-dawn": "color",
+      "--pn-leaf": "color",
+      "--pn-leaf-late": "color",
+      "--pn-stem": "color",
+      "--pn-wilt": "color",
+      "--pn-wilt-line": "color",
+      "--pn-wilt-text": "font",
+      "--pn-ink": "color",
+      "--pn-ink-2": "color",
+      "--pn-ink-3": "color",
+      "--pn-muted": "color",
+      "--pn-label": "color",
+      "--pn-faint": "color",
+      "--pn-night-disc": "color",
+      "--pn-primary-face": "color",
+      "--pn-pill-line": "color",
+      "--pn-pill-text": "font",
+      "--pn-on-tint": "color",
+      "--pn-on-tint-soft": "color",
+      "--pn-on-tint-faint": "color",
+      "--pn-on-line": "color",
+      "--pn-on-text": "font",
+      "--bg-page": "color",
+      "--bg-surface": "color",
+      "--bg-card": "color",
+      "--border-card": "color",
+      "--border-control": "color",
+      "--text-title": "font",
+      "--text-body": "font",
+      "--text-prose": "font",
+      "--text-muted": "font",
+      "--text-label": "font",
+      "--text-faint": "font",
+      "--accent-sun": "color",
+      "--state-noted": "color",
+      "--pn-display": "font",
+      "--pn-ui": "font",
+      "--font-display": "font",
+      "--font-ui": "font",
+      "--pn-size-hero": "spacing",
+      "--pn-size-now": "spacing",
+      "--pn-size-h2": "spacing",
+      "--pn-size-title": "spacing",
+      "--pn-size-h3": "spacing",
+      "--pn-size-quote": "spacing",
+      "--pn-size-row": "spacing",
+      "--pn-size-ap": "spacing",
+      "--pn-size-body": "spacing",
+      "--pn-size-ui": "spacing",
+      "--pn-size-label": "spacing",
+      "--pn-size-tip": "spacing",
+      "--pn-track-label": "spacing",
+      "--pn-track-wordmark": "spacing",
+      "--pn-track-tip": "spacing",
+      "--pn-track-meta": "spacing",
+      "--pn-lh-body": "other",
+      "--pn-lh-quiet": "other",
+      "--pn-r-card": "spacing",
+      "--pn-r-panel": "spacing",
+      "--pn-r-well": "spacing",
+      "--pn-r-place": "spacing",
+      "--pn-r-input": "spacing",
+      "--pn-r-seg": "spacing",
+      "--pn-r-mark": "spacing",
+      "--pn-r-hit": "spacing",
+      "--pn-r-cell": "spacing",
+      "--pn-r-pill": "spacing",
+      "--pn-pad-card": "spacing",
+      "--pn-gap": "spacing",
+      "--pn-tap": "spacing",
+      "--pn-page-x": "spacing",
+      "--pn-sheet-w": "other",
+      "--pn-today-w": "other",
+      "--pn-ease": "other",
+      "--pn-ease-sun": "other",
+      "--pn-dur-tap": "other",
+      "--pn-dur-sun": "other",
+      "--pn-dur-grow": "other",
+      "--pn-dur-heal": "other",
+      "--pn-dur-flare": "other",
+      "--pn-dur-dome": "other",
+      "--pn-stagger": "other",
+      "--gul-sunn40": "color",
+      "--gul-sunn30": "color",
+      "--gul-sunn22": "color",
+      "--gul-sunn14": "color",
+      "--gul-sunn5": "color",
+      "--gul-sun1": "color",
+      "--gul-sun8": "color",
+      "--gul-sun20": "color",
+      "--gul-sun40": "color",
+      "--gul-sun58": "color",
+      "--gul-sun70": "color",
+      "--gul-ramp": "other"
+    },
+    "fontFamilies": [
+      "DM Sans",
+      "Instrument Serif"
+    ]
+  }
+}

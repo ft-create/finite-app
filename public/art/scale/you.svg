@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>You</title><style>.yu{animation:yu 6s cubic-bezier(.22,1,.36,1) infinite}@keyframes yu{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><g stroke="#111111" stroke-width="2" stroke-linecap="round"><line x1="226" y1="84" x2="286" y2="84"></line><line x1="226" y1="80" x2="226" y2="88"></line><line x1="286" y1="80" x2="286" y2="88"></line>
+<line x1="226" y1="432" x2="286" y2="432"></line><line x1="226" y1="428" x2="226" y2="436"></line><line x1="286" y1="428" x2="286" y2="436"></line></g>
+<g fill="none" stroke="#8E8F8A" stroke-width="2.5" stroke-linecap="round">
+<path d="M222,182 C226,240 228,268 234,296"></path><path d="M290,182 C286,240 284,268 278,296"></path>
+<path d="M234,296 Q256,306 278,296"></path>
+<path d="M240,300 C240,350 242,392 244,426"></path><path d="M272,300 C272,350 270,392 268,426"></path>
+<line x1="244" y1="428" x2="230" y2="428"></line><line x1="268" y1="428" x2="282" y2="428"></line></g>
+<g class="yu" fill="none" stroke="#8E8F8A" stroke-width="2.5" stroke-linecap="round">
+<circle cx="256" cy="120" r="26"></circle>
+<path d="M210,186 Q256,168 302,186"></path>
+<path d="M210,186 C200,230 196,268 200,302"></path><path d="M302,186 C312,230 316,268 312,302"></path></g></g></svg>

@@ -1,0 +1,287 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Finite hints under CVD</title>
+<style>
+  body{margin:0;background:#B4B5B0;font:400 13px/1.35 'Hanken Grotesk',system-ui,sans-serif;color:#111}
+  header{padding:20px 24px 8px} header h1{font-size:18px;margin:0 0 4px;font-weight:600} header p{margin:0;color:#3B3C39}
+  section{margin:12px 24px;padding:14px 16px;border:1px solid #9C9D98;border-radius:16px}
+  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;font-weight:600}
+  .sw{display:grid;grid-template-columns:repeat(6,132px);gap:14px} figure{margin:0}
+  figcaption{font-size:12px} code{font:11px 'IBM Plex Mono',ui-monospace,monospace}
+</style></head><body>
+<header><h1>Finite bucket hints: point (finished) and bar (chart), on concrete</h1>
+<p>Ink outline always on. Pattern and initial are the non-colour signal. Ground, ink and fills are all passed through the same simulation.</p></header>
+<section style="background:#BDBEB9;color:#111111"><h2>Normal vision</h2><div class="sw"><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Work under normal">
+        <defs><pattern id="p-normal-0" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="8" y2="4" stroke="#E4E4E0" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#222BA5" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">W</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#222BA5" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-normal-0)"/>
+      </svg>
+      <figcaption>Work<br><code>#222BA5</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Home under normal">
+        <defs><pattern id="p-normal-1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 .5H8M.5 0V8" stroke="#E4E4E0" stroke-width="1.4" stroke-opacity=".55" fill="none"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#7A5536" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">H</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#7A5536" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-normal-1)"/>
+      </svg>
+      <figcaption>Home<br><code>#7A5536</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Quality time under normal">
+        <defs><pattern id="p-normal-2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#111111" fill-opacity=".6"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#C75179" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">Q</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#C75179" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-normal-2)"/>
+      </svg>
+      <figcaption>Quality time<br><code>#C75179</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Fitness under normal">
+        <defs><pattern id="p-normal-3" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#C6CF2F" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">F</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#C6CF2F" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-normal-3)"/>
+      </svg>
+      <figcaption>Fitness<br><code>#C6CF2F</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Meditation under normal">
+        <defs><pattern id="p-normal-4" width="8" height="8" patternUnits="userSpaceOnUse"></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">M</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-normal-4)"/>
+      </svg>
+      <figcaption>Meditation<br><code>#FFFFFF</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Spirituality under normal">
+        <defs><pattern id="p-normal-5" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="4" y1="0" x2="4" y2="8" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#6EA353" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">S</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#6EA353" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-normal-5)"/>
+      </svg>
+      <figcaption>Spirituality<br><code>#6EA353</code></figcaption>
+    </figure></div></section>
+<section style="background:#BFBDB9;color:#111111"><h2>Protanopia (Machado 2009, 1.0)</h2><div class="sw"><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Work under protanopia">
+        <defs><pattern id="p-protanopia-0" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="8" y2="4" stroke="#E5E4E0" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#0044A9" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">W</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#0044A9" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-protanopia-0)"/>
+      </svg>
+      <figcaption>Work<br><code>#0044A9</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Home under protanopia">
+        <defs><pattern id="p-protanopia-1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 .5H8M.5 0V8" stroke="#E5E4E0" stroke-width="1.4" stroke-opacity=".55" fill="none"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#605833" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">H</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#605833" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-protanopia-1)"/>
+      </svg>
+      <figcaption>Home<br><code>#605833</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Quality time under protanopia">
+        <defs><pattern id="p-protanopia-2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#E5E4E0" fill-opacity=".6"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#676C7A" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">Q</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#676C7A" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-protanopia-2)"/>
+      </svg>
+      <figcaption>Quality time<br><code>#676C7A</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Fitness under protanopia">
+        <defs><pattern id="p-protanopia-3" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#DFC500" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">F</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#DFC500" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-protanopia-3)"/>
+      </svg>
+      <figcaption>Fitness<br><code>#DFC500</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Meditation under protanopia">
+        <defs><pattern id="p-protanopia-4" width="8" height="8" patternUnits="userSpaceOnUse"></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">M</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-protanopia-4)"/>
+      </svg>
+      <figcaption>Meditation<br><code>#FFFFFF</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Spirituality under protanopia">
+        <defs><pattern id="p-protanopia-5" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="4" y1="0" x2="4" y2="8" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#A8984C" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">S</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#A8984C" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-protanopia-5)"/>
+      </svg>
+      <figcaption>Spirituality<br><code>#A8984C</code></figcaption>
+    </figure></div></section>
+<section style="background:#BFBDB9;color:#111111"><h2>Deuteranopia (Machado 2009, 1.0)</h2><div class="sw"><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Work under deuteranopia">
+        <defs><pattern id="p-deuteranopia-0" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="8" y2="4" stroke="#E5E4E0" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#0037A3" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">W</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#0037A3" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-deuteranopia-0)"/>
+      </svg>
+      <figcaption>Work<br><code>#0037A3</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Home under deuteranopia">
+        <defs><pattern id="p-deuteranopia-1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 .5H8M.5 0V8" stroke="#E5E4E0" stroke-width="1.4" stroke-opacity=".55" fill="none"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#696036" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">H</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#696036" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-deuteranopia-1)"/>
+      </svg>
+      <figcaption>Home<br><code>#696036</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Quality time under deuteranopia">
+        <defs><pattern id="p-deuteranopia-2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#111111" fill-opacity=".6"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#868276" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">Q</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#868276" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-deuteranopia-2)"/>
+      </svg>
+      <figcaption>Quality time<br><code>#868276</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Fitness under deuteranopia">
+        <defs><pattern id="p-deuteranopia-3" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#DFC83E" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">F</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#DFC83E" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-deuteranopia-3)"/>
+      </svg>
+      <figcaption>Fitness<br><code>#DFC83E</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Meditation under deuteranopia">
+        <defs><pattern id="p-deuteranopia-4" width="8" height="8" patternUnits="userSpaceOnUse"></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">M</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-deuteranopia-4)"/>
+      </svg>
+      <figcaption>Meditation<br><code>#FFFFFF</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Spirituality under deuteranopia">
+        <defs><pattern id="p-deuteranopia-5" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="4" y1="0" x2="4" y2="8" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#A09458" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">S</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#A09458" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-deuteranopia-5)"/>
+      </svg>
+      <figcaption>Spirituality<br><code>#A09458</code></figcaption>
+    </figure></div></section>
+<section style="background:#BEBDBC;color:#111111"><h2>Tritanopia (Machado 2009, 1.0)</h2><div class="sw"><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Work under tritanopia">
+        <defs><pattern id="p-tritanopia-0" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="8" y2="4" stroke="#E5E3E3" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#004E65" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">W</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#004E65" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-tritanopia-0)"/>
+      </svg>
+      <figcaption>Work<br><code>#004E65</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Home under tritanopia">
+        <defs><pattern id="p-tritanopia-1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 .5H8M.5 0V8" stroke="#E5E3E3" stroke-width="1.4" stroke-opacity=".55" fill="none"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#844D4D" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">H</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#844D4D" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-tritanopia-1)"/>
+      </svg>
+      <figcaption>Home<br><code>#844D4D</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Quality time under tritanopia">
+        <defs><pattern id="p-tritanopia-2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#111111" fill-opacity=".6"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#D74560" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">Q</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#D74560" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-tritanopia-2)"/>
+      </svg>
+      <figcaption>Quality time<br><code>#D74560</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Fitness under tritanopia">
+        <defs><pattern id="p-tritanopia-3" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#D4C2B2" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">F</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#D4C2B2" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-tritanopia-3)"/>
+      </svg>
+      <figcaption>Fitness<br><code>#D4C2B2</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Meditation under tritanopia">
+        <defs><pattern id="p-tritanopia-4" width="8" height="8" patternUnits="userSpaceOnUse"></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">M</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-tritanopia-4)"/>
+      </svg>
+      <figcaption>Meditation<br><code>#FFFFFF</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Spirituality under tritanopia">
+        <defs><pattern id="p-tritanopia-5" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="4" y1="0" x2="4" y2="8" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#6D9E90" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">S</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#6D9E90" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-tritanopia-5)"/>
+      </svg>
+      <figcaption>Spirituality<br><code>#6D9E90</code></figcaption>
+    </figure></div></section>
+<section style="background:#BDBDBD;color:#111111"><h2>Achromatopsia (luminance only)</h2><div class="sw"><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Work under achromatopsia">
+        <defs><pattern id="p-achromatopsia-0" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="0" y1="4" x2="8" y2="4" stroke="#E4E4E4" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#3E3E3E" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">W</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#3E3E3E" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-achromatopsia-0)"/>
+      </svg>
+      <figcaption>Work<br><code>#3E3E3E</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Home under achromatopsia">
+        <defs><pattern id="p-achromatopsia-1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 .5H8M.5 0V8" stroke="#E4E4E4" stroke-width="1.4" stroke-opacity=".55" fill="none"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#5D5D5D" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">H</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#5D5D5D" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-achromatopsia-1)"/>
+      </svg>
+      <figcaption>Home<br><code>#5D5D5D</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Quality time under achromatopsia">
+        <defs><pattern id="p-achromatopsia-2" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.3" fill="#111111" fill-opacity=".6"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#7A7A7A" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">Q</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#7A7A7A" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-achromatopsia-2)"/>
+      </svg>
+      <figcaption>Quality time<br><code>#7A7A7A</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Fitness under achromatopsia">
+        <defs><pattern id="p-achromatopsia-3" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#C7C7C7" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">F</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#C7C7C7" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-achromatopsia-3)"/>
+      </svg>
+      <figcaption>Fitness<br><code>#C7C7C7</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Meditation under achromatopsia">
+        <defs><pattern id="p-achromatopsia-4" width="8" height="8" patternUnits="userSpaceOnUse"></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">M</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-achromatopsia-4)"/>
+      </svg>
+      <figcaption>Meditation<br><code>#FFFFFF</code></figcaption>
+    </figure><figure>
+      <svg width="132" height="88" viewBox="0 0 132 88" role="img" aria-label="Spirituality under achromatopsia">
+        <defs><pattern id="p-achromatopsia-5" width="8" height="8" patternUnits="userSpaceOnUse"><line x1="4" y1="0" x2="4" y2="8" stroke="#111111" stroke-width="1.4" stroke-opacity=".55"/></pattern></defs>
+        <circle cx="20" cy="22" r="11" fill="#959595" stroke="#111111" stroke-width="2.5"/>
+        <text x="40" y="27" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#111111">S</text>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="#959595" stroke="#111111" stroke-width="2"/>
+        <rect x="8" y="44" width="116" height="34" rx="6" fill="url(#p-achromatopsia-5)"/>
+      </svg>
+      <figcaption>Spirituality<br><code>#959595</code></figcaption>
+    </figure></div></section>
+</body></html>

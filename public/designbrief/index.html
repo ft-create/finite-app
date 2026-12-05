@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- iOS Safari turns bare number ranges into tel: links of its own accord.
+     Finite is full of them — week counts, year ranges — so detection is off. -->
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<title>Finite — Design brief · FT Experiments</title>
+<meta name="description" content="Finite is time budgeting: a week is 168 hours, some are already spoken for, and Finite budgets the hours you get to choose.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/finite-allotment.svg?v=allotment" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts.css">
+<style>
+  :root{
+    --ink:#BDBEB9; --shell:#C7C8C3; --card:#D1D2CD; --plaster:#E4E4E0; --line:#9C9D98; --line-2:#74756F;
+    --cream:#111111; --paper:#111111; --prose:#1D1E1C; --muted:#3B3C39;
+    --label:#44453F; --faint:#8A8B86; --rem:#111111;
+    --display:'Hanken Grotesk',system-ui,sans-serif;
+    --ui:'Hanken Grotesk',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-padding-top:84px}
+  body{margin:0;background:var(--ink);color:var(--prose);font-family:var(--ui);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px;position:relative}
+  @media(max-width:720px){.wrap{padding:0 22px}}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid var(--rem);outline-offset:4px}
+
+  header{position:sticky;top:0;z-index:10;background:rgba(189,190,185,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+  .brand,.back,h3,.eyebrow,.caption{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--label)}
+  .brand,.back{text-decoration:none}
+  .back:hover{color:var(--cream)}
+
+  .hero{padding:48px 0 40px;border-bottom:1px solid var(--line)}
+  .eyebrow{margin:0 0 26px}
+  .lockup{display:flex;align-items:center;gap:clamp(18px,3vw,30px);flex-wrap:wrap}
+  .lockup .tile{width:clamp(72px,10vw,96px);height:auto;display:block;border-radius:22%}
+  .lockup h1{margin:0;line-height:0}
+  .lockup h1 img{display:block;height:clamp(56px,8.5vw,92px);width:auto}
+  .tag{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--rem);margin:22px 0 0}
+  .lede{font-size:19px;line-height:1.6;color:var(--prose);max-width:640px;margin:22px 0 0}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:12px 24px;min-height:46px;font:500 14px var(--ui);text-decoration:none;border:1px solid var(--line-2);color:var(--cream);background:none;cursor:pointer}
+  .btn.solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+  .btn:hover{border-color:var(--rem)}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.12;color:var(--paper);margin:0 0 20px;max-width:20ch}
+  h3{margin:0 0 9px;font-weight:500}
+  h4{margin:0 0 8px;font-size:14.5px;color:var(--cream);font-weight:500}
+  p.body{max-width:62ch;margin:0 0 14px}
+  .facts{list-style:none;margin:18px 0 0;padding:0;max-width:72ch}
+  .facts li{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+  .facts b{color:var(--cream);font-weight:500}
+  ol.steps{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;max-width:72ch}
+  ol.steps li{counter-increment:s;padding:11px 0 11px 40px;border-top:1px solid var(--line);position:relative;font-size:14.5px}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:11px;font:500 13px var(--mono);color:var(--label)}
+  .say{font-style:normal;color:var(--cream)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin-top:24px}
+  .cardx{background:var(--shell);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .cardx p{margin:0;font-size:13.5px;color:var(--muted)}
+  .cardx ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+  .boundary{border-left:3px solid var(--paper);padding:14px 20px;margin-top:24px;background:rgba(17,17,17,.04);border-radius:0 14px 14px 0;max-width:70ch}
+  .boundary b{display:block;color:var(--label);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;font-weight:500}
+  .sum{font-family:var(--mono);font-size:13.5px;color:var(--cream);background:var(--plaster);border-radius:12px;padding:12px 16px;display:inline-block;margin-top:18px;font-variant-numeric:tabular-nums}
+
+  .buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:22px}
+  .bucket{display:flex;gap:12px;align-items:baseline;background:var(--shell);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+  .bucket i{font:500 13px var(--mono);font-style:normal;color:var(--cream);width:1.2em;flex:none}
+  .bucket b{color:var(--cream);font-weight:500}
+  .bucket span{color:var(--muted)}
+
+  .living{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start;margin-top:22px}
+  @media(max-width:760px){.living{grid-template-columns:1fr}}
+  .living finite-allotment{--allotment-size:min(360px,100%);width:min(360px,100%)}
+  finite-allotment:not(:defined){display:block;width:min(360px,100%);aspect-ratio:1/1;background:url(/icons/finite-allotment-mark.svg?v=allotment) center/contain no-repeat}
+  .lines{margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+  .lines li{padding:4px 0;color:var(--cream)}
+  .regions{display:grid;gap:6px;margin:18px 0 0;padding:0;list-style:none;font-size:14px}
+  .regions li{display:flex;gap:10px;align-items:baseline}
+  .regions code{font:500 12px var(--mono);color:var(--label);width:8.5em;flex:none}
+
+  .icons{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin:18px 0 6px}
+  .icons figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11px var(--mono);color:var(--label)}
+  .icons img{display:block;border-radius:22%;box-shadow:0 0 0 1px var(--line-2)}
+  .wm{display:block;height:clamp(44px,7vw,64px);width:auto;margin:16px 0 6px}
+
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:14px}
+  .sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--shell)}
+  .sw i{display:flex;align-items:center;justify-content:center;height:62px;font:500 18px var(--mono);font-style:normal}
+  .sw span{display:block;padding:10px 13px;font-size:11.5px}
+  .sw span b{display:block;color:var(--cream);font-weight:500;font-size:12.5px;margin-bottom:2px}
+  .sw span em{font-style:normal;color:var(--label);font-variant-numeric:tabular-nums}
+
+  .spec{display:flex;flex-direction:column;max-width:72ch;margin-top:18px}
+  .spec div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .spec div b{color:var(--cream);font-weight:500;text-align:right}
+
+  /* the three no-account comparisons (kept: the hub bundle and its tests use them) */
+  .playground{padding:36px 0 44px}
+  .experiment-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+  .experiment-tabs button{font:500 14px var(--ui);color:var(--prose);background:var(--shell);border:1px solid var(--line-2);border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer}
+  .experiment-tabs button[aria-selected=true]{color:var(--ink);background:var(--paper);border-color:var(--paper)}
+  .height-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;font-size:14px}
+  .height-control input{width:92px;background:var(--shell);border:1px solid var(--line-2);border-radius:8px;padding:10px;color:var(--cream);font:inherit;min-height:44px}
+  .height-control span{font-size:13px;color:var(--label)}
+  finite-comparison:not(:defined){display:none}
+  .preview-fallback{border-left:2px solid var(--rem);padding:14px 20px;margin-bottom:20px}
+  .preview-fallback p{margin:0}
+  .next-step{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:14px}
+  .next-step a{color:var(--rem);text-underline-offset:4px}
+
+  @media(max-width:520px){.hero{padding-top:32px}.lede{font-size:17px}section{padding:48px 0}.spec div{flex-direction:column;gap:2px}.spec div b{text-align:left}.experiment-tabs button{padding:12px 16px}}
+  footer{padding:52px 0 72px;color:var(--muted);font-size:12.5px}
+</style>
+<script defer src="/model/format.js"></script>
+<script defer src="/model/scale-reference.js"></script>
+<script defer src="/model/money-scale.js"></script>
+<script defer src="/model/comparison.js"></script>
+<script defer src="/comparison.js"></script>
+<script type="module" src="/three/viewer.mjs"></script>
+<script type="module" src="/allotment/allotment.mjs?v=allotment"></script>
+<script defer src="/designbrief/preview.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="brand">Finite</span>
+    <a class="back" href="#brief">Design brief</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">FT—EXP—03 &nbsp;/&nbsp; Design brief</p>
+    <div class="lockup">
+      <img class="tile" src="/icons/finite-allotment-tile.svg?v=allotment" width="96" height="96" alt="The Finite mark: a square cut into three unequal parts">
+      <h1><img src="/icons/finite-allotment-wordmark.svg?v=allotment" alt="finite"></h1>
+    </div>
+    <p class="tag">Measuring Life</p>
+    <p class="lede">Time budgeting. A week is 168 hours. Some are already spoken for. Finite budgets the hours you get to choose, and shows where they went.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://finite.example.com/">Open the app ↗</a>
+      <a class="btn" href="#brief">Read the brief ↓</a>
+    </div>
+  </div>
+</div>
+
+<main>
+<section class="playground" id="experiments" aria-label="Try the Models">
+  <div class="wrap">
+    <h3>From the Models: choose an experiment</h3>
+    <p class="caption" style="margin:0 0 18px;">Three comparisons from Models. No account needed.</p>
+    <div class="experiment-tabs" role="tablist" aria-label="Comparison experiments" hidden>
+      <button type="button" role="tab" id="tab-scale" aria-controls="panel-scale" aria-selected="true" tabindex="0">01 / Size</button>
+      <button type="button" role="tab" id="tab-time" aria-controls="panel-time" aria-selected="false" tabindex="-1">02 / Time</button>
+      <button type="button" role="tab" id="tab-money" aria-controls="panel-money" aria-selected="false" tabindex="-1">03 / Money</button>
+    </div>
+    <div class="preview-fallback" id="preview-fallback">
+      <p>A 1.70 m human is about 16 billion hydrogen-atom diameters tall. A billion dollars is 1,000 million dollars. An 80-year reference contains 29,220 days, using 365.25 days per year.</p>
+      <p>Interactive controls appear when the experiment scripts load.</p>
+      <noscript><p>Enable JavaScript to drag and animate the comparisons. The design brief remains readable below.</p></noscript>
+    </div>
+    <div class="experiment-panel" id="panel-scale" role="tabpanel" aria-labelledby="tab-scale" tabindex="0">
+      <div class="height-control" hidden>
+        <label for="preview-height">Your height <small>(cm, optional)</small></label>
+        <input id="preview-height" type="number" inputmode="decimal" min="30" max="300" step="any" placeholder="170" aria-describedby="height-hint" autocomplete="off">
+        <span id="height-hint" role="status">Using a 170 cm reference. Nothing is saved.</span>
+      </div>
+      <finite-comparison mode="scale"></finite-comparison>
+    </div>
+    <div class="experiment-panel" id="panel-time" role="tabpanel" aria-labelledby="tab-time" tabindex="0">
+      <finite-comparison mode="time"></finite-comparison>
+    </div>
+    <div class="experiment-panel" id="panel-money" role="tabpanel" aria-labelledby="tab-money" tabindex="0">
+      <finite-comparison mode="money"></finite-comparison>
+    </div>
+    <div class="next-step"><span>Drag the scene or use the slider. Nothing here is timed or kept.</span><a href="https://finite.example.com/">Open the app ↗</a></div>
+  </div>
+</section>
+
+<!-- 01 · the idea -->
+<section id="brief">
+  <div class="wrap">
+    <h3>01 &nbsp;The idea</h3>
+    <h2>Budget the hours you choose.</h2>
+    <ul class="facts">
+      <li><b>Committed time.</b> Work hours, sleep, other fixed hours. Set once. Never scored.</li>
+      <li><b>Free hours.</b> 168 − sleep × 7 − work − other. This is the budget.</li>
+      <li><b>Chosen work.</b> Work beyond your usual hours. Only this part uses free hours.</li>
+      <li><b>Just living.</b> Free hours nobody logged. Plain ground, never waste.</li>
+      <li><b>Intention.</b> Each week: a little of everything, or lean into one bucket.</li>
+    </ul>
+    <p class="sum">40 h work · 7.5 h sleep a night · 5 h other → about 70 free hours</p>
+  </div>
+</section>
+
+<!-- 02 · the six buckets -->
+<section>
+  <div class="wrap">
+    <h3>02 &nbsp;Six buckets</h3>
+    <h2>Where free hours go.</h2>
+    <div class="buckets">
+      <div class="bucket"><i>W</i><div><b>Work</b> <span>· study lives here, by subject</span></div></div>
+      <div class="bucket"><i>H</i><div><b>Home</b> <span>· the house, errands</span></div></div>
+      <div class="bucket"><i>Q</i><div><b>Quality time</b> <span>· family and friends</span></div></div>
+      <div class="bucket"><i>F</i><div><b>Fitness</b> <span>· with IronCade</span></div></div>
+      <div class="bucket"><i>M</i><div><b>Meditation</b> <span>· with IronCade</span></div></div>
+      <div class="bucket"><i>S</i><div><b>Spirituality</b> <span>· with GUL</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · the week -->
+<section>
+  <div class="wrap">
+    <h3>03 &nbsp;The week</h3>
+    <h2>A short talk, once a week.</h2>
+    <ol class="steps">
+      <li><b>Last week.</b> The mark replays intention → lived. One plain sentence.</li>
+      <li><b>Roughly how many hours went to each?</b> Six rows, pre-filled from what you logged. Mood is optional.</li>
+      <li><b>This week.</b> A little of everything, or lean into one.</li>
+      <li><b>Keep going.</b> The week closes and its square fills.</li>
+    </ol>
+    <div class="grid2">
+      <div class="cardx"><h4>Log</h4><p>A timer for a stretch you want to protect. Or add hours afterwards: 1, 2, 3, 5 or your own.</p></div>
+      <div class="cardx"><h4>Recaps</h4><p>Quarter, six months, year. Set against weeks lived, never weeks left.</p></div>
+      <div class="cardx"><h4>Time</h4><p>Day, week, month, year: intended against lived, and the free hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · the living Allotment -->
+<section id="allotment">
+  <div class="wrap">
+    <h3>04 &nbsp;The living Allotment</h3>
+    <h2>The mark is the week.</h2>
+    <div class="living">
+      <finite-allotment id="brief-allotment" free="46"
+        intention='{"work":2,"home":8,"quality":16,"fitness":5,"meditation":2,"spirituality":3}'
+        parts='{"work":6,"home":8,"quality":12,"fitness":3,"meditation":2,"spirituality":3}'></finite-allotment>
+      <div>
+        <ul class="regions">
+          <li><code>the square</code>this week's free hours</li>
+          <li><code>left</code>People &amp; home</li>
+          <li><code>right, top</code>Body &amp; spirit</li>
+          <li><code>right, bottom</code>Chosen work</li>
+          <li><code>the ground</code>Just living</li>
+        </ul>
+        <ul class="lines">
+          <li>“About 46 free hours this week.”</li>
+          <li>“Work used 6 of your free hours.”</li>
+          <li>“Just living: 12 h. That counts too.”</li>
+        </ul>
+        <div class="actions">
+          <button type="button" class="btn" id="allotment-play">Play the week</button>
+          <button type="button" class="btn" id="allotment-detail" aria-pressed="false">Six buckets</button>
+        </div>
+        <p class="caption" style="margin-top:14px">Example hours. Ink until a week is finished, then one hint.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · identity -->
+<section>
+  <div class="wrap">
+    <h3>05 &nbsp;Identity</h3>
+    <h2>Grey until something is finished.</h2>
+
+    <h4>The still icon</h4>
+    <div class="icons" aria-label="The app icon at 16, 29, 60 and 180 pixels">
+      <figure><img src="/icons/finite-allotment.svg?v=allotment" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      <figure><img src="/icons/finite-allotment.svg?v=allotment" width="29" height="29" alt=""><figcaption>29</figcaption></figure>
+      <figure><img src="/icons/finite-allotment-tile.svg?v=allotment" width="60" height="60" alt=""><figcaption>60</figcaption></figure>
+      <figure><img src="/icons/finite-allotment-tile.svg?v=allotment" width="120" height="120" alt="The Finite app icon: concrete tile, ink mark"><figcaption>180 (shown 120)</figcaption></figure>
+    </div>
+    <ul class="facts">
+      <li><b>One still, balanced frame.</b> Icons cannot animate.</li>
+      <li><b>Ink on concrete, always.</b> The icon never carries a hint.</li>
+      <li><b>Below 30 px, the small cut.</b> Wider gutters, so the parts stay apart.</li>
+    </ul>
+
+    <h4 style="margin-top:30px">The wordmark</h4>
+    <img class="wm" src="/icons/finite-allotment-wordmark.svg?v=allotment" alt="finite, the drawn wordmark">
+    <ul class="facts">
+      <li><b>Drawn, lowercase.</b> Straight stems, flat-cut shoulders, no circles.</li>
+      <li><b>Same weight as the mark's gutters.</b></li>
+    </ul>
+
+    <h4 style="margin-top:30px">Concrete</h4>
+    <div class="swatches">
+      <div class="sw"><i style="background:#BDBEB9"></i><span><b>Concrete · ground</b><em>#BDBEB9</em></span></div>
+      <div class="sw"><i style="background:#111111"></i><span><b>Ink · type, mark</b><em>#111111</em></span></div>
+      <div class="sw"><i style="background:#8E8F8A"></i><span><b>Ash · time lived</b><em>#8E8F8A</em></span></div>
+      <div class="sw"><i style="background:#E4E4E0"></i><span><b>Plaster · wells</b><em>#E4E4E0</em></span></div>
+      <div class="sw"><i style="background:#9C9D98"></i><span><b>Line</b><em>#9C9D98</em></span></div>
+    </div>
+    <p class="caption" style="margin:22px 0 0">Six hints: only on something finished, always with the initial</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#222BA5;color:#E4E4E0;box-shadow:inset 0 0 0 1.5px #111111">W</i><span><b>Work · cobalt</b><em>#222BA5</em></span></div>
+      <div class="sw"><i style="background:#7A5536;color:#E4E4E0;box-shadow:inset 0 0 0 1.5px #111111">H</i><span><b>Home · walnut</b><em>#7A5536</em></span></div>
+      <div class="sw"><i style="background:#C75179;color:#111111;box-shadow:inset 0 0 0 1.5px #111111">Q</i><span><b>Quality time · rose garnet</b><em>#C75179</em></span></div>
+      <div class="sw"><i style="background:#C6CF2F;color:#111111;box-shadow:inset 0 0 0 1.5px #111111">F</i><span><b>Fitness · acid</b><em>#C6CF2F</em></span></div>
+      <div class="sw"><i style="background:#FFFFFF;color:#111111;box-shadow:inset 0 0 0 1.5px #111111">M</i><span><b>Meditation · white</b><em>#FFFFFF</em></span></div>
+      <div class="sw"><i style="background:#6EA353;color:#111111;box-shadow:inset 0 0 0 1.5px #111111">S</i><span><b>Spirituality · moss</b><em>#6EA353</em></span></div>
+    </div>
+
+    <div class="spec">
+      <div><span>Voice and interface</span><b>Hanken Grotesk 300–600</b></div>
+      <div><span>Figures</span><b>IBM Plex Mono, tabular</b></div>
+      <div><span>Labels</span><b>11 px · tracked · uppercase</b></div>
+      <div><span>Hints</span><b>inside an ink outline, with the initial</b></div>
+    </div>
+
+    <h4 style="margin-top:30px">Motion</h4>
+    <ul class="facts">
+      <li><b>Moves only when time is logged</b> or a week is replayed.</li>
+      <li><b>Ease-out, 600 ms or longer.</b> No bounce, no ticking.</li>
+      <li><b>No part below 18 %.</b> The silhouette always survives.</li>
+      <li><b>Colour arrives last.</b> One hint, when a week is finished.</li>
+      <li><b>Reduced motion jumps.</b> Every number stays.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 06 · voice -->
+<section>
+  <div class="wrap">
+    <h3>06 &nbsp;Voice</h3>
+    <h2>A calm guardian.</h2>
+    <ul class="facts">
+      <li><b>Speak rarely.</b> One line per screen at most.</li>
+      <li><b>Say true things.</b> “About”, “roughly”. Never a prediction.</li>
+      <li><b>Describe, never grade.</b> No streaks, scores or “wasted”.</li>
+      <li><b>Their intention is the yardstick.</b> Not a norm, not other people.</li>
+      <li><b>Every look back points forward.</b> Keep going.</li>
+      <li><b>Hold the sacred lightly.</b> Family, faith and stillness are never gamified.</li>
+    </ul>
+    <div class="grid2">
+      <div class="cardx"><ul>
+        <li>Some of your week is already spoken for.</li>
+        <li>Finite helps with the rest.</li>
+        <li>Last week leaned into work.</li>
+        <li>What would you like more of this week?</li>
+      </ul></div>
+      <div class="cardx"><ul>
+        <li>Of your 2,300 free hours this year, 610 went to the people you love.</li>
+        <li>Nothing logged yet. That's allowed.</li>
+        <li>Keep going.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · principles -->
+<section>
+  <div class="wrap">
+    <h3>07 &nbsp;Principles</h3>
+    <h2>Core principles.</h2>
+    <ul class="facts">
+      <li><b>Budget the chosen hours, not the whole week.</b></li>
+      <li><b>Balance is set with you, not for you.</b></li>
+      <li><b>Never count anything twice.</b> Your estimate wins over the timer.</li>
+      <li><b>Measured, never graded.</b></li>
+      <li><b>Light to document, rich to look back on.</b></li>
+      <li><b>Weeks lived, never weeks left.</b></li>
+      <li><b>Calm by default.</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 · models -->
+<section id="models">
+  <div class="wrap">
+    <h3>08 &nbsp;Models</h3>
+    <h2>Further reflection.</h2>
+    <p class="body">Models sit beside the week, never in its way. The three experiments at the top come from here.</p>
+    <ul class="facts">
+      <li><b>Life</b> · weeks lived, beside a published population table</li>
+      <li><b>By age</b> · the same figure across the table</li>
+      <li><b>Scale, Money, Health</b> · each with its sources</li>
+      <li><b>Perspectives</b> · thirty ways to see time, size and attention</li>
+      <li><b>Method</b> · how every number is made</li>
+    </ul>
+    <div class="boundary"><b>The line it holds</b>Context, never a prediction of your life.</div>
+  </div>
+</section>
+
+<!-- 09 · privacy -->
+<section>
+  <div class="wrap">
+    <h3>09 &nbsp;Privacy</h3>
+    <h2>Yours alone.</h2>
+    <ul class="facts">
+      <li><b>Approval-only.</b> Sign in with Google to request access.</li>
+      <li><b>Only you can read your data.</b> This device and your private account.</li>
+      <li><b>Never in a URL,</b> a page title or a social preview.</li>
+      <li><b>No analytics or advertising code.</b></li>
+      <li><b>Birth date is optional,</b> asked only where it is used.</li>
+      <li><b>IronCade and GUL stay off</b> until you switch them on.</li>
+      <li><b>Delete everything</b> in one step.</li>
+    </ul>
+    <div class="actions"><a class="btn solid" href="https://finite.example.com/">Open the app ↗</a><a class="btn" href="#experiments">Try a comparison ↑</a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    finite · FT—EXP—03 · Measuring Life, by the operator<br>
+    <a href="./">Finite</a> · <a href="#brief">Design brief</a>
+  </div>
+</footer>
+<script type="module">
+  /* Example week for the living Allotment: the intention, then what was
+     lived, then the week closes and one hint arrives. It plays once when
+     it comes into view and again on request. Reduced motion: it jumps. */
+  const el = document.getElementById('brief-allotment');
+  const play = document.getElementById('allotment-play');
+  const detail = document.getElementById('allotment-detail');
+  if (el && play && detail) {
+    await customElements.whenDefined('finite-allotment');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+    const run = () => {
+      clearTimeout(timer);
+      el.finished = null;
+      el.replay();
+      timer = setTimeout(() => { el.finished = 'quality'; }, reduce ? 0 : 1400);
+    };
+    play.addEventListener('click', run);
+    detail.addEventListener('click', () => {
+      el.detail = !el.detail;
+      detail.setAttribute('aria-pressed', String(el.detail));
+    });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); run(); }
+      }, { threshold: 0.6 });
+      io.observe(el);
+    } else run();
+  }
+</script>
+</body>
+</html>

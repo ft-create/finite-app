@@ -1,0 +1,460 @@
+rules_version = '2';
+// ══════════════════════════════════════════════════════════════════════
+//  FINITE — Firestore Security Rules
+//
+//  Finite stores date of birth, height, weight, smoking status, diabetes
+//  status and personal written reflections. There is no social feature,
+//  no sharing, no discovery and no admin surface. Every document belongs
+//  to exactly one signed-in person and is readable by nobody else.
+//
+//  Deny by default; the catch-all at the bottom stays last (§24, §25).
+//
+//  Deployed with:  npm run deploy:rules
+//  Tested with:    npm test   (see test/rules.test.js — §65)
+// ══════════════════════════════════════════════════════════════════════
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // P0: identity is not admission. Only the owner may approve app access.
+    function verifiedGoogle() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function accessAdmin() {
+      return verifiedGoogle() && request.auth.token.email.lower() == 'owner@example.com';
+    }
+    function approvedAccount() {
+      return verifiedGoogle() && (accessAdmin()
+        || (get(/databases/$(database)/documents/appAccess/$(request.auth.uid)).data.status == 'approved'
+          && get(/databases/$(database)/documents/appAccess/$(request.auth.uid)).data.email == request.auth.token.email));
+    }
+    match /accessRequests/{uid} {
+      allow get: if verifiedGoogle() && (request.auth.uid == uid || accessAdmin());
+      allow list: if accessAdmin();
+      allow create: if verifiedGoogle() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email','name','requestedAt','status'])
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.name is string && request.resource.data.name.size() <= 120
+        && request.resource.data.requestedAt == request.time && request.resource.data.status == 'pending';
+      allow update, delete: if false;
+    }
+    match /appAccess/{uid} {
+      function validApproval() {
+        let data = request.resource.data;
+        let audit = getAfter(/databases/$(database)/documents/accessAudit/$(data.eventId)).data;
+        return accessAdmin() && uid != request.auth.uid
+          && data.keys().hasOnly(['email','status','updatedAt','updatedBy','eventId'])
+          && data.email == get(/databases/$(database)/documents/accessRequests/$(uid)).data.email
+          && data.status in ['approved','rejected','revoked']
+          && data.updatedBy == request.auth.uid && data.updatedAt == request.time
+          && data.eventId is string && data.eventId.size() > 0 && data.eventId.size() <= 100
+          && audit.actor == request.auth.uid && audit.target == uid
+          && audit.status == data.status && audit.at == request.time;
+      }
+      allow get: if verifiedGoogle() && (request.auth.uid == uid || accessAdmin());
+      allow list: if accessAdmin();
+      allow create, update: if validApproval();
+      allow delete: if false;
+    }
+    match /accessAudit/{eventId} {
+      allow read: if accessAdmin();
+      allow create: if accessAdmin()
+        && request.resource.data.keys().hasOnly(['actor','target','status','at'])
+        && request.resource.data.actor == request.auth.uid && request.resource.data.at == request.time
+        && request.resource.data.target != request.auth.uid
+        && request.resource.data.status in ['approved','rejected','revoked']
+        && getAfter(/databases/$(database)/documents/appAccess/$(request.resource.data.target)).data.eventId == eventId
+        && getAfter(/databases/$(database)/documents/appAccess/$(request.resource.data.target)).data.status == request.resource.data.status;
+      allow update, delete: if false;
+    }
+
+
+    function signedIn() { return approvedAccount(); }
+    function isOwner(uid)    { return signedIn() && request.auth.uid == uid; }
+    function incoming()      { return request.resource.data; }
+    function existing()      { return resource.data; }
+
+    // Fields only the server may ever set or change (§26, §84). A client
+    // that tries to grant itself an account status, forge a creation date,
+    // or mark its own welcome email as sent is refused.
+    function serverOnly() {
+      return ['accountStatus', 'createdAt', 'welcomeEmailStatus',
+              'welcomeEmailSentAt', 'deletionRequestedAt', 'role'];
+    }
+    function touchesServerOnly() {
+      return incoming().diff(existing()).affectedKeys().hasAny(serverOnly());
+    }
+    function setsServerOnly() {
+      return incoming().keys().hasAny(serverOnly());
+    }
+
+    // Email is taken from the verified auth token, never from client input,
+    // so one account cannot claim another's address (§84).
+    function emailMatchesToken() {
+      return !incoming().keys().hasAny(['email'])
+             || incoming().email == request.auth.token.email;
+    }
+
+    // A cheap ceiling on document size. Finite's real documents are a few
+    // hundred bytes; anything near this is abuse, not use (§26).
+    function reasonableSize() {
+      return incoming().size() < 60;
+    }
+
+    // ── the account document ────────────────────────────────────────
+    //   finiteUsers/{uid}  { email, displayName, createdAt, updatedAt,
+    //                        lastSeenAt, dataSchemaVersion, accountStatus,
+    //                        onboardingVersion, welcomeEmailStatus }
+    match /finiteUsers/{uid} {
+      allow get, list: if isOwner(uid);
+
+      // Creation is normally done by the account-bootstrap function. A client
+      // may create its own shell, but not one that arrives pre-privileged.
+      allow create: if isOwner(uid) && !setsServerOnly()
+                    && emailMatchesToken() && reasonableSize();
+
+      allow update: if isOwner(uid) && !touchesServerOnly()
+                    && emailMatchesToken() && reasonableSize();
+
+      // ── deletion ────────────────────────────────────────────────
+      // This was `if false`, with a comment saying deletion is a server
+      // workflow. No such server ever existed: there is no functions
+      // directory in this repo and firebase.json declares none. Meanwhile
+      // the privacy policy promised "Settings has a separate control for
+      // your synced data and account". The rule that was supposed to be
+      // waiting for a backend was in fact the reason a documented promise
+      // could not be kept.
+      //
+      // Finite does not need a backend for this. Every document belongs to
+      // exactly one person, nothing is shared, and there is no history
+      // another account depends on — so unlike an app with groups or
+      // leaderboards, there is nothing to tombstone and nothing to
+      // preserve on someone else's behalf. The owner can erase all of it.
+      //
+      // The old comment was right about one thing: Firestore does not
+      // cascade, so a parent deleted first orphans its subcollections
+      // permanently. The client therefore deletes children first and this
+      // document last, and the Auth identity last of all — see
+      // deleteAccountAndCloudData in cloud/sync.js. If that sequence is
+      // interrupted, the account still exists and it can simply be run
+      // again; the reverse order would leave unreachable data behind
+      // forever, because every rule here keys on request.auth.uid.
+      allow delete: if isOwner(uid);
+
+      // ── the private profile: the sensitive one ───────────────────
+      //   finiteUsers/{uid}/finite/profile      baseline + lifestyle
+      //   finiteUsers/{uid}/finite/preferences  display settings
+      //   finiteUsers/{uid}/finite/commitments  committed time (below)
+      match /finite/{docId} {
+        // Committed time: usual work hours per week, sleep per night,
+        // other fixed hours per week. Mirrors validateCommitments() in
+        // public/focus/week.mjs; keep the two in step. The other ids under
+        // finite/ keep their size ceiling only.
+        function validCommitments() {
+          let d = incoming();
+          return d.keys().hasOnly(['workHours', 'sleepHours', 'otherHours', 'updatedAt'])
+            && d.keys().hasAll(['workHours', 'sleepHours', 'otherHours', 'updatedAt'])
+            && d.workHours is number && d.workHours >= 0 && d.workHours <= 100
+            && d.sleepHours is number && d.sleepHours >= 0 && d.sleepHours <= 14
+            && d.otherHours is number && d.otherHours >= 0 && d.otherHours <= 100
+            && d.updatedAt is number;
+        }
+        // Profile: exactly the FiniteState.FORM_FIELDS answers plus the
+        // onboarding record, mirroring syncablePayload() in
+        // public/finite-state.js; keep the two in step. Untouched fields are
+        // omitted (not sent as null), so every key is optional. A merge
+        // write is checked as the whole resulting document. Height and
+        // weight are canonical cm and kg; null means cleared, and 0 (an
+        // artefact of an old input bug) is tolerated so an old document
+        // can still be written to.
+        function optText(d, k) {
+          return !(k in d) || d[k] == null || (d[k] is string && d[k].size() <= 60);
+        }
+        function validOnboarding(o) {
+          return o is map
+            && o.keys().hasOnly(['baselineComplete', 'lifestyleComplete', 'atlasIntroSeen', 'version'])
+            && (!('baselineComplete' in o) || o.baselineComplete is bool)
+            && (!('lifestyleComplete' in o) || o.lifestyleComplete is bool)
+            && (!('atlasIntroSeen' in o) || o.atlasIntroSeen is bool)
+            && (!('version' in o) || (o.version is number && o.version >= 0 && o.version <= 1000));
+        }
+        function validProfile() {
+          let d = incoming();
+          return d.keys().hasOnly(['dob', 'unit', 'height', 'weight', 'activity', 'nutrition',
+                                   'region', 'smoking', 'diabetes', 'weightChange', 'sleep',
+                                   'alcohol', 'onboarding', 'dataSchemaVersion', 'updatedAt'])
+            && (!('dob' in d) || (d.dob is string && d.dob.matches('^([0-9]{4,6}-[0-9]{2}-[0-9]{2})?$')))
+            && (!('unit' in d) || d.unit in ['metric', 'imperial'])
+            && (!('height' in d) || d.height == null || (d.height is number && d.height >= 0 && d.height <= 300))
+            && (!('weight' in d) || d.weight == null || (d.weight is number && d.weight >= 0 && d.weight <= 700))
+            && optText(d, 'activity') && optText(d, 'nutrition') && optText(d, 'region')
+            && optText(d, 'smoking') && optText(d, 'diabetes') && optText(d, 'weightChange')
+            && optText(d, 'sleep') && optText(d, 'alcohol')
+            && (!('onboarding' in d) || validOnboarding(d.onboarding))
+            && (!('dataSchemaVersion' in d) || (d.dataSchemaVersion is int && d.dataSchemaVersion >= 1 && d.dataSchemaVersion <= 100))
+            && (!('updatedAt' in d) || d.updatedAt is number);
+        }
+        // Preferences: the display settings from syncablePayload(), the
+        // IronCade switches, the synced subject list, the private refresh
+        // marker the bridge reads (functions/ironcade-bridge.js), and
+        // updatedAt. Nothing else.
+        function optWord(d, k) {
+          return !(k in d) || (d[k] is string && d[k].size() <= 40);
+        }
+        function validPreferences() {
+          let d = incoming();
+          return d.keys().hasOnly(['paused', 'density', 'scenario', 'zoom', 'vis', 'ironcade',
+                                   'studySubjects', 'ironcadeRefreshId', 'updatedAt'])
+            && (!('paused' in d) || d.paused is bool)
+            && optWord(d, 'density') && optWord(d, 'scenario') && optWord(d, 'zoom') && optWord(d, 'vis')
+            && (!('ironcade' in d) || (d.ironcade is map
+                && d.ironcade.keys().hasOnly(['share', 'show'])
+                && (!('share' in d.ironcade) || d.ironcade.share is bool)
+                && (!('show' in d.ironcade) || d.ironcade.show is bool)))
+            && (!('studySubjects' in d) || (d.studySubjects is list && d.studySubjects.size() <= 500))
+            && (!('ironcadeRefreshId' in d) || (d.ironcadeRefreshId is string
+                && d.ironcadeRefreshId.size() > 0 && d.ironcadeRefreshId.size() <= 64))
+            && (!('updatedAt' in d) || d.updatedAt is number);
+        }
+        allow read: if isOwner(uid);
+        // create/update and delete are split deliberately. This was a
+        // single `allow write: if isOwner(uid) && reasonableSize()`, and
+        // `write` covers delete — but reasonableSize() reads
+        // request.resource.data, which is null on a delete. The size check
+        // would therefore have thrown and denied every attempt to erase a
+        // profile, silently defeating account deletion. The ceiling
+        // belongs on writes that carry data; a delete carries none.
+        //
+        // Only the three ids Finite writes may be written. Any other id
+        // was accepted with nothing but the size ceiling, and Delete
+        // everything (deleteAccountAndCloudData) removes these three by
+        // name, so a stray document would have outlived the erase. Read
+        // and delete stay open for any id, so anything already there can
+        // still be seen and removed.
+        allow create, update: if isOwner(uid) && reasonableSize()
+                              && docId in ['profile', 'preferences', 'commitments']
+                              && (docId != 'commitments' || validCommitments())
+                              && (docId != 'profile' || validProfile())
+                              && (docId != 'preferences' || validPreferences());
+        allow delete: if isOwner(uid);
+      }
+
+      // ── weeks: one document per ISO week of free time ───────────────
+      //   finiteUsers/{uid}/weeks/{weekId}      weekId = 'YYYY-Www'
+      //   { weekId, tz, intention:{mode, lean, hours}, estimate,
+      //     commitments:{workHours, sleepHours, otherHours}, closedAt,
+      //     updatedAt, deletedAt }
+      //
+      // Mirrors validateWeek() in public/focus/week.mjs; keep the two in
+      // step. Hour maps may name only the six buckets, each 0–168. Erasing
+      // a week sets deletedAt (tombstone); the owner may still delete, for
+      // the whole-collection erase in deleteAccountAndCloudData.
+      match /weeks/{weekId} {
+        function validHour(m, k) {
+          return !(k in m) || (m[k] is number && m[k] >= 0 && m[k] <= 168);
+        }
+        function validHours(m) {
+          return m is map
+            && m.keys().hasOnly(['work', 'home', 'quality', 'fitness', 'meditation', 'spirituality'])
+            && validHour(m, 'work') && validHour(m, 'home') && validHour(m, 'quality')
+            && validHour(m, 'fitness') && validHour(m, 'meditation') && validHour(m, 'spirituality');
+        }
+        function validIntention(i) {
+          return i is map
+            && i.keys().hasOnly(['mode', 'lean', 'hours'])
+            && i.keys().hasAll(['mode', 'lean', 'hours'])
+            && ((i.mode == 'balanced' && i.lean == null)
+                || (i.mode == 'lean' && i.lean in ['work', 'home', 'quality', 'fitness', 'meditation', 'spirituality']))
+            && validHours(i.hours);
+        }
+        function validSnapshot(c) {
+          return c is map
+            && c.keys().hasOnly(['workHours', 'sleepHours', 'otherHours'])
+            && c.keys().hasAll(['workHours', 'sleepHours', 'otherHours'])
+            && c.workHours is number && c.workHours >= 0 && c.workHours <= 100
+            && c.sleepHours is number && c.sleepHours >= 0 && c.sleepHours <= 14
+            && c.otherHours is number && c.otherHours >= 0 && c.otherHours <= 100;
+        }
+        function validWeek() {
+          let d = incoming();
+          return d.keys().hasOnly(['weekId', 'tz', 'intention', 'estimate', 'commitments',
+                                   'closedAt', 'updatedAt', 'deletedAt'])
+            && d.keys().hasAll(['weekId', 'tz', 'intention', 'estimate', 'commitments',
+                                'closedAt', 'updatedAt', 'deletedAt'])
+            && d.weekId is string && d.weekId == weekId
+            && d.weekId.matches('^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$')
+            && d.tz is string && d.tz.size() > 0 && d.tz.size() <= 64
+            && validIntention(d.intention)
+            && validHours(d.estimate)
+            && validSnapshot(d.commitments)
+            && (d.closedAt == null || d.closedAt is number)
+            && d.updatedAt is number
+            && (d.deletedAt == null || d.deletedAt is number);
+        }
+        allow get, list: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validWeek();
+        allow delete: if isOwner(uid);
+      }
+
+      // ── reflections: one document each, so two devices writing on
+      //    the same day merge instead of overwriting (§70) ──────────
+      //    A reflection is a mood, a line, or both. `mood`, when present,
+      //    is one of five words; `text` may be empty only when a mood is
+      //    there. Reflections written before moods existed (text only)
+      //    remain valid exactly as they were.
+      //
+      //    { when, text, mood?, createdAt, updatedAt, deletedAt? }
+      //    Timestamps are ISO strings as public/finite-state.js writes them
+      //    (the earliest documents used numbers; both stay valid).
+      //
+      //    Deleting one is a tombstone, as for focus and weeks:
+      //    { text: '', updatedAt, deletedAt } and nothing else, so the words
+      //    leave the cloud while the delete itself survives for a device
+      //    that was offline (public/cloud/sync.js). Deleted stays deleted: a
+      //    tombstone may only be rewritten as a tombstone, so a stale copy
+      //    merged back from another device is refused. The owner may still
+      //    delete the document, for the erase in deleteAccountAndCloudData.
+      match /reflections/{reflectionId} {
+        function hasMood() { return incoming().keys().hasAny(['mood']); }
+        function validMood() {
+          return !hasMood()
+            || incoming().mood in ['Very low', 'Low', 'In between', 'Good', 'Very good'];
+        }
+        function stamp(v) {
+          return (v is number && v >= 0)
+            || (v is string && v.size() <= 40
+                && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}([T ][0-9:.]+)?(Z|[+-][0-9:]+)?$'));
+        }
+        function tombstoned(d) { return d.keys().hasAny(['deletedAt']) && d.deletedAt != null; }
+        function validReflection() {
+          let d = incoming();
+          return d.keys().hasOnly(['when', 'text', 'mood', 'createdAt', 'updatedAt', 'deletedAt'])
+            && d.keys().hasAll(['text', 'updatedAt'])
+            && d.text is string && d.text.size() <= 20000
+            && stamp(d.updatedAt)
+            && (!('when' in d) || (d.when is string && d.when.size() <= 120))
+            && (!('createdAt' in d) || (d.createdAt is string && d.createdAt.size() <= 40))
+            && (!('deletedAt' in d) || d.deletedAt == null || stamp(d.deletedAt))
+            && validMood()
+            && ((tombstoned(d) && d.text == '' && !d.keys().hasAny(['mood', 'when', 'createdAt']))
+                || (!tombstoned(d) && (d.text.size() > 0 || hasMood())));
+        }
+        allow read: if isOwner(uid);
+        allow create: if isOwner(uid) && validReflection();
+        allow update: if isOwner(uid) && validReflection()
+                      && (!tombstoned(existing()) || tombstoned(incoming()));
+        allow delete: if isOwner(uid);
+      }
+
+      // ── model runs: written only by the server, once a validated model
+      //    exists. Read-only to the person they belong to, so a client can
+      //    never fabricate a lifespan estimate and store it as if a
+      //    validated model produced it (§45, §46).
+      match /modelRuns/{runId} {
+        allow read: if isOwner(uid);
+        // Still unwritable by any client: a person must never be able to
+        // fabricate a lifespan estimate and store it as though a validated
+        // model produced it (§45, §46).
+        allow create, update: if false;
+        // But erasable by the person it describes. `allow write: if false`
+        // covered delete too, which would have left model runs stranded in
+        // an account the owner had asked to erase — data nobody could read
+        // and nobody could remove.
+        allow delete: if isOwner(uid);
+      }
+
+      // ── Focus sessions: one document per stretch of attention ───────
+      //   finiteUsers/{uid}/focus/{sessionId}
+      //   { id, category, startedAt, endedAt, pauses, seconds, plannedMin,
+      //     note, subject, subjectId, tz, source, ironcade:{state, at?},
+      //     updatedAt, deletedAt }
+      //
+      // Categories are the six free-time buckets. Legacy ids stay valid so
+      // existing documents can be rewritten as they were: friendship and
+      // family (now Quality time) and study (now Work, keeping its subject).
+      //
+      // The invariants here mirror validate() in public/focus/store.mjs;
+      // keep the two in step. A session is never hard-deleted while the
+      // account exists — erasing one sets deletedAt — so the only delete
+      // the client ever issues is the whole-collection erase in
+      // deleteAccountAndCloudData, and that is why delete is permitted.
+      match /focus/{sessionId} {
+        function validFocus() {
+          let d = incoming();
+          return d.keys().hasOnly(['id', 'category', 'startedAt', 'endedAt', 'pauses',
+                                   'seconds', 'plannedMin', 'note', 'tz', 'source',
+                                   'ironcade', 'updatedAt', 'deletedAt', 'subject', 'subjectId', 'recording'])
+            && d.keys().hasAll(['id', 'category', 'startedAt', 'endedAt', 'pauses',
+                                'seconds', 'plannedMin', 'note', 'tz', 'source',
+                                'ironcade', 'updatedAt', 'deletedAt'])
+            && d.size() < 60
+            && d.id is string && d.id == sessionId && d.id.size() <= 64
+            && d.category in ['work', 'home', 'quality', 'fitness', 'meditation', 'spirituality',
+                              'study', 'friendship', 'family']
+            // A subject names what a Work session (or a legacy Study one) was for; other categories carry none.
+            && (!d.keys().hasAny(['subject']) || (d.subject is string && d.subject.size() <= 60 && (d.category in ['work', 'study'] || d.subject == '')))
+            && (!d.keys().hasAny(['subjectId']) || (d.subjectId is string && d.subjectId.size() <= 64 && (d.category in ['work', 'study'] || d.subjectId == '')))
+            && d.startedAt is number && d.endedAt is number && d.endedAt > d.startedAt
+            && d.seconds is int && d.seconds >= 0 && d.seconds <= 43200
+            && d.plannedMin in [0, 25, 50, 90]
+            && d.note is string && d.note.size() <= 140
+            && d.tz is string && d.tz.size() <= 64
+            && d.source in ['finite', 'ironcade']
+            && (!d.keys().hasAny(['recording']) || d.recording in ['timer', 'manual'])
+            && d.ironcade is map
+            && d.ironcade.keys().hasOnly(['state', 'at'])
+            && d.ironcade.state in ['off', 'pending', 'sent', 'failed']
+            && d.updatedAt is number
+            && (d.deletedAt == null || d.deletedAt is number)
+            && d.pauses is list && d.pauses.size() <= 200;
+        }
+        allow get, list: if isOwner(uid);
+        allow create, update: if isOwner(uid) && validFocus();
+        allow delete: if isOwner(uid);
+      }
+
+      // ── external connections: written by the server only ────────────
+      //   finiteUsers/{uid}/external/ironcade
+      //
+      // The IronCade bridge function writes this through the Admin SDK,
+      // which bypasses rules. The owner may read what the bridge recorded
+      // about their own connection; no client may write it, so a person
+      // cannot forge minutes "received from IronCade". Delete follows the
+      // modelRuns precedent above: `allow write: if false` would cover
+      // delete too and strand this record in an account the owner asked to
+      // erase, so the owner may remove it — remove, never author.
+      // Server-authored Den durations. Clients can read and erase their own data, never forge it.
+      match /denWork/{id} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if false;
+      }
+      match /external/{doc} {
+        allow read: if isOwner(uid);
+        allow create, update: if false;
+        allow delete: if isOwner(uid);
+      }
+    }
+
+    // ── outbound email events ───────────────────────────────────────
+    //   emailEvents/{eventId}  { uid, type, status, attemptCount, ... }
+    //
+    // Written and read only by the welcome-email function, through the
+    // Admin SDK, which bypasses these rules entirely. The catch-all below
+    // already denies this collection; it is named explicitly because the
+    // records tie an account id to the fact that mail was sent to it, and
+    // a collection like that should be closed on purpose rather than by
+    // happening to fall through.
+    //
+    // Note what the documents do NOT contain: no address, no subject, no
+    // body. Reading them would tell you an account was welcomed. It would
+    // not hand anyone a mailing list.
+    match /emailEvents/{eventId} {
+      allow read, write: if false;
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,244 @@
+/* FINITE — Focus. Same tokens and conventions as perspectives/explorer.css:
+   Concrete ground, Hanken Grotesk for display and interface, IBM Plex Mono for the clock, 44px
+   targets, visible focus rings, reduced motion honoured. No red anywhere:
+   a finished session is a quiet fact. */
+:host{display:block;color:#1D1E1C;font:400 15px/1.7 'Hanken Grotesk',system-ui,sans-serif;color-scheme:light;--bg:#BDBEB9;--panel:#C7C8C3;--card:#D1D2CD;--line:#9C9D98;--line-soft:#A8A9A4;--line-strong:#74756F;--ink:#111111;--muted:#2A2B28;--dim:#3B3C39;--label:#44453F;--cyan:#111111;--purple:#8E8F8A;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+button,input{font:inherit}
+button,a,input{touch-action:manipulation}
+button{cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:10px 19px;transition:border-color 180ms var(--ease),background 180ms var(--ease)}
+button:hover{border-color:var(--cyan)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+h1[tabindex="-1"]:focus:not(:focus-visible),h2[tabindex="-1"]:focus:not(:focus-visible){outline:none}
+p,h1,h2,h3,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+h1,h2,h3{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);font-weight:300}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.2;letter-spacing:-.025em}
+h2{font-size:20px;line-height:1.35}
+h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--label);font-family:'Hanken Grotesk',system-ui,sans-serif;font-weight:500}
+input[type=text]{width:100%;max-width:100%;padding:12px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:12px;min-height:46px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.num{font-variant-numeric:tabular-nums}
+.focus{max-width:1180px;margin:0 auto;padding:28px clamp(16px,4vw,40px) 48px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-size:10px;line-height:1.6;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);display:block}
+.bar-title{font-size:15px;color:var(--ink)}
+.link{border:0;padding:4px 2px;min-height:44px;color:var(--cyan);border-radius:8px;font-size:13px}
+.link:hover{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.primary{background:var(--ink);color:var(--bg);font-weight:500;border-color:var(--ink)}
+.primary:hover{background:#1D1E1C;border-color:#1D1E1C}
+.dim{color:var(--dim);font-weight:400}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--hue,transparent);box-shadow:inset 0 0 0 1.5px var(--ink);flex:none}
+/* Grey until something is finished: choosing a category shows an open point, never its hue. */
+.chips .dot{background:transparent}
+
+/* ── timer ─────────────────────────────────────────────────────────── */
+.timer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.heading{margin:0 0 26px}
+.heading p{max-width:52ch;margin-top:14px;color:var(--muted);font-size:15px}
+.picker,.running,.sheet{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:clamp(20px,3vw,32px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:inline-flex;align-items:center;gap:9px;font-size:13px;padding:9px 16px 9px 13px;min-height:44px;color:var(--muted)}
+.chips button[aria-checked=true]{border-color:var(--ink);background:rgba(17,17,17,.08);color:var(--ink)}
+.chips button[aria-checked=true] .dot{background:var(--ink)}
+.chips button:hover{border-color:var(--ink)}
+.lengths{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lengths button{font-size:13px;padding:8px 16px;min-height:44px;color:var(--muted)}
+.lengths button[aria-checked=true]{border-color:var(--cyan);background:rgba(17,17,17,.13);color:var(--ink)}
+.start{display:block;width:100%;max-width:360px;margin:28px auto 0;min-height:58px;font-size:16px;letter-spacing:.02em}
+
+/* Quality time is said, not timed: a quick log in place of the lengths and Start. */
+.block{margin-top:22px}
+.block-title{font-size:20px;line-height:1.35;margin-bottom:4px}
+.block .lengths{margin-top:14px}
+.stepper{display:flex;align-items:center;gap:12px;margin-top:14px}
+.stepper button{min-width:44px;padding:0 14px;font-size:20px;line-height:1;color:var(--muted)}
+.stepper-value{min-width:7ch;text-align:center;font-size:15px;color:var(--ink)}
+.block-kept{text-align:center;margin-top:16px;color:var(--dim)}
+.block-kept:focus{outline:none}
+/* One calm line about IronCade under Fitness and Meditation. */
+.connect-line{margin-top:18px;font-size:13px;color:var(--muted)}
+.connect-line .link{min-height:32px;padding:0 2px;font-size:13px}
+
+.running{text-align:center}
+.dial{position:relative;width:min(100%,320px);aspect-ratio:1;margin:4px auto 0}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:1.6}
+.ring .track{stroke:var(--line)}
+.ring .fill{stroke:var(--ink);stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke 600ms var(--ease)}
+.running.open .ring .fill{stroke-dasharray:none!important;stroke-dashoffset:0!important;stroke:var(--line-strong)}
+.running.paused .ring .fill{stroke:var(--line-strong)}
+.running.done .ring .fill{stroke:var(--hue,var(--ink))}
+/* The one hint: while a session runs its point is open; when the planned time is reached it fills. */
+.running .cat .dot{background:transparent}
+.running.done .cat .dot{background:var(--hue,var(--ink))}
+.live-strip .dot{background:transparent}
+.dial-text{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14%}
+.readout{font:200 clamp(44px,15vw,76px)/1 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;transition:color 600ms var(--ease)}
+.running.paused .readout{color:var(--muted)}
+.cat{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.run-note{font-size:13px;color:var(--dim);margin-top:22px;min-height:1.7em}
+.running.done .run-note{color:var(--muted)}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.controls button{min-width:120px}
+.remind-row{min-height:40px;margin-top:8px;font-size:12px;color:var(--dim)}
+.running.done .remind-row{visibility:hidden}
+
+.sheet h2{font-size:22px}
+.sheet-sum{font-size:13px;color:var(--dim);margin:8px 0 20px;font-variant-numeric:tabular-nums}
+.note-field{display:block;margin-top:20px;font-size:13px;color:var(--muted)}
+.note-field>span{display:block;margin-bottom:7px}
+.sheet-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px}
+.sheet-actions .link{margin-left:auto}
+
+/* ── today so far ──────────────────────────────────────────────────── */
+.today{border:1px solid var(--line-soft);border-radius:24px;padding:clamp(18px,2.6vw,26px);background:transparent}
+.today-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.today-head h2{font-size:18px}
+.today-head .num{font-size:13px;color:var(--dim)}
+.stack{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line-soft);margin-top:18px;gap:2px}
+.stack span{display:block;min-width:3px}
+.legend{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.legend li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.legend .num{color:var(--ink)}
+.legend .ext{grid-column:2/-1;font-size:12px;color:var(--dim);margin-top:-4px}
+.legend.small li{font-size:13px}
+.empty{color:var(--dim);font-size:14px;margin-top:14px}
+.recent-title{margin-top:26px}
+.recent{margin-top:10px;display:flex;flex-direction:column}
+.recent li{border-top:1px solid var(--line-soft);padding:12px 0}
+.undo-line{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.rec-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px}
+.rec-main{display:flex;flex-direction:column;min-width:0}
+.rec-cat{font-size:14px;color:var(--ink)}
+.rec-when{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.rec-note{font-size:13px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.rec-dur{font-size:13px;color:var(--muted);white-space:nowrap}
+.more{min-width:44px;min-height:44px;padding:0;border-color:transparent;color:var(--dim);font-size:18px;letter-spacing:.06em}
+.more:hover,.more[aria-expanded=true]{border-color:var(--line);color:var(--ink)}
+.menu{display:flex;flex-direction:column;gap:6px;margin:10px 0 2px 22px;padding:10px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.menu [role=menuitem]{text-align:left;border:0;border-radius:10px;padding:10px 12px;font-size:14px}
+.menu [role=menuitem]:hover{background:var(--card)}
+.menu.wide{gap:12px}
+.menu.wide .chips button{min-height:40px;font-size:12px}
+.menu .link{align-self:flex-start}
+.note-form .note-field{margin-top:0}
+.note-form .sheet-actions{margin-top:0}
+.primary.small{min-height:40px;padding:8px 16px;font-size:13px}
+
+/* ── time views ────────────────────────────────────────────────────── */
+.segments{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.segments button{font-size:12px;padding:8px 14px;min-height:44px;color:var(--muted)}
+.segments button[aria-pressed=true]{background:rgba(17,17,17,.13);border-color:var(--cyan);color:var(--ink)}
+.period{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;margin-bottom:22px}
+.period h1{font-size:clamp(22px,3.2vw,34px);min-width:0;overflow-wrap:anywhere}
+.arrow{min-width:44px;padding:0 14px;font-size:22px;line-height:1;color:var(--muted)}
+.today-btn{padding:4px 10px}
+.live-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;margin-bottom:18px;border:1px solid rgba(17,17,17,.2);background:rgba(17,17,17,.06);border-radius:14px;font-size:13px;color:var(--muted)}
+.live-strip .link{margin-left:auto}
+.chart{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:clamp(16px,2.4vw,24px) clamp(14px,2.4vw,24px) clamp(10px,2vw,16px)}
+.axis-max{font-size:11px;color:var(--label);font-variant-numeric:tabular-nums;border-bottom:1px dashed var(--line-soft);padding-bottom:4px;margin-bottom:-1px}
+.chart .bars{display:block;width:100%;height:clamp(150px,26vw,230px);border-bottom:1px solid var(--line)}
+.chart rect{transition:height 600ms var(--ease),y 600ms var(--ease)}
+.chart rect:hover{opacity:.85}
+.axis-labels{display:flex;margin-top:8px}
+.axis-labels span{flex:1 1 0;min-width:0;text-align:center;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:visible}
+.time-legend{margin-top:0}
+.focus[data-view]:not([data-view=timer]) .legend{margin-top:22px;padding:0 4px}
+.focus[data-view]:not([data-view=timer]) .legend li{grid-template-columns:auto minmax(0,1fr) auto;font-size:15px}
+.totals{font-size:13px;color:var(--dim);margin-top:16px;padding:14px 4px 0;border-top:1px solid var(--line-soft)}
+.totals .num{color:var(--muted)}
+.sentence{font:300 clamp(17px,2.2vw,21px)/1.5 'Hanken Grotesk',system-ui,sans-serif;color:var(--ink);margin-top:26px;max-width:46ch}
+.empty-panel{border:1px dashed var(--line);border-radius:24px;padding:40px 20px;text-align:center}
+.empty-panel .empty{margin:0}
+
+@media(min-width:900px){
+  .timer-grid{grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:32px}
+  .focus[data-view=timer] .heading{margin-bottom:28px}
+  .today{position:sticky;top:24px}
+}
+@media(max-width:650px){
+  .focus{padding:22px 16px 36px}
+  .picker,.running,.sheet{border-radius:20px}
+  .controls button{min-width:0;flex:1}
+  .period{gap:6px}
+  .arrow{min-width:44px;padding:0 10px}
+  .sheet-actions .link{margin-left:0;flex-basis:100%}
+}
+@media(max-width:380px){
+  .chips button{padding:8px 13px 8px 11px;font-size:12px}
+  .lengths button{padding:8px 13px;font-size:12px}
+  .segments button{padding:8px 11px;font-size:11px}
+  .rec-row{grid-template-columns:auto minmax(0,1fr) auto;row-gap:4px}
+  .rec-dur{grid-column:2;justify-self:start}
+  .menu{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:1ms!important;animation:none!important}}
+.reduced *,.reduced *:before,.reduced *:after{transition-duration:1ms!important;animation:none!important}
+
+/* ── study ─────────────────────────────────────────────────────────── */
+.bar-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.subject-row{margin-top:18px;padding:16px;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg)}
+.row-label{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--label);margin-bottom:10px}
+.subjects-chips button{padding:9px 16px}
+.add-link{margin-top:8px}
+.add-subject{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.add-subject input{flex:1 1 220px;width:auto}
+.add-subject button[type=submit]{flex:none}
+.form-note{font-size:13px;color:var(--muted);margin-top:8px}
+.cat-label{overflow-wrap:anywhere}
+.study-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.study-tools .segments{margin-bottom:0}
+.subjects{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.subject{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.subject-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.subject-name{font-size:20px;line-height:1.3;overflow-wrap:anywhere;padding-top:8px}
+.subject .menu{margin:0;align-self:flex-end}
+.subject-facts{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0}
+.subject-facts div{display:flex;flex-direction:column;gap:2px}
+.subject-facts dt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--label)}
+.subject-facts dd{margin:0;font-size:15px;color:var(--ink)}
+.subject-last{font-size:13px;color:var(--dim)}
+.study-start{align-self:flex-start;min-width:140px;margin-top:4px}
+.rename-subject .note-field{margin-top:0;flex:1}
+.rename-subject .sheet-actions{margin-top:12px}
+.rename-subject .sheet-actions .link{margin-left:0}
+.add-panel{margin-top:26px;padding:18px 20px;border:1px dashed var(--line);border-radius:20px}
+.add-panel .add-subject{margin-top:12px}
+.archived{margin-top:22px}
+.archived-list{margin-top:8px;display:flex;flex-direction:column}
+.archived-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;border-top:1px solid var(--line-soft);padding:8px 0;font-size:14px;color:var(--muted)}
+.arch-name{overflow-wrap:anywhere}
+.small-btn{min-height:44px;padding:8px 16px;font-size:13px}
+/* The muted by-subject list under a Study legend row. */
+.legend .sub{grid-column:2/-1;display:flex;flex-direction:column;gap:3px;margin:2px 0 6px;padding-left:12px;border-left:1px solid var(--line-soft)}
+.legend .sub li{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--dim)}
+.legend .sub li .num{color:var(--muted);font-size:13px}
+.legend .sub .sub-more{color:var(--label);font-size:12px}
+.legend .sub .sub-name{overflow-wrap:anywhere;min-width:0}
+@media(min-width:700px){.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.readout,.num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-weight:400}
+/* Placeholders are hints, but still text: label grey keeps them at 4.5:1. */
+::placeholder{color:var(--label,#44453F);opacity:1}
+
+/* ── Log: Timer or Add hours ───────────────────────────────────────── */
+.modes{margin:0 0 16px}
+.subject-links{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+#gul-line .dim{margin-left:4px}
+
+/* ── Time: free hours, intended and lived ──────────────────────────── */
+.free{margin-top:32px;border-top:1px solid var(--line-soft);padding-top:22px}
+.free h2{margin-bottom:4px}
+.free-line{color:var(--muted);font-size:14px;margin-bottom:12px}
+.free-table{width:100%;max-width:560px;border-collapse:collapse;font-size:14px}
+.free-table th,.free-table td{padding:8px 0;border-bottom:1px solid var(--line-soft);text-align:right;font-weight:400}
+.free-table thead th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--label)}
+.free-table tbody th{text-align:left;color:var(--ink)}
+.free-table tbody th .dot{margin-right:10px;vertical-align:-1px}
+.free-table td{width:6em;color:var(--muted)}
+.free-table td:last-child{color:var(--ink)}
+.sheet-error{color:var(--ink);font-weight:500}

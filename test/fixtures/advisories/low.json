@@ -1,0 +1,50 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "example-color": {
+      "name": "example-color",
+      "severity": "low",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 900004,
+          "name": "example-color",
+          "dependency": "example-color",
+          "title": "Synthetic low: information exposure",
+          "url": "https://github.com/advisories/GHSA-0000-0000-0004",
+          "severity": "low",
+          "cwe": [],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<1.0.5"
+        }
+      ],
+      "effects": [],
+      "range": "<9.9.9",
+      "nodes": [
+        "node_modules/example-color"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 1,
+      "dev": 10,
+      "optional": 0,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 10
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Earth to Moon</title><style>@supports (offset-path: path('M0,0 L1,1')){.pl{offset-path:path('M146,268 Q276,196 399,236');offset-rotate:0deg;transform:translate(-146px,-268px);animation:pl 5s cubic-bezier(.22,1,.36,1) infinite}}@keyframes pl{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><circle cx="110" cy="276" r="36" fill="none" stroke="#111111" stroke-width="2.5"></circle>
+<ellipse cx="110" cy="276" rx="36" ry="7" fill="none" stroke="#2A2B28" stroke-width="1.5" opacity=".4"></ellipse>
+<ellipse cx="110" cy="276" rx="13" ry="36" fill="none" stroke="#2A2B28" stroke-width="1.5" opacity=".4"></ellipse>
+<circle cx="410" cy="236" r="11" fill="none" stroke="#898B95" stroke-width="2"></circle>
+<circle cx="406" cy="232" r="2" fill="#898B95" opacity=".6"></circle><circle cx="414" cy="239" r="1.5" fill="#898B95" opacity=".5"></circle>
+<path d="M146,268 Q276,196 399,236" fill="none" stroke="#2A2B28" stroke-width="2" stroke-dasharray="4 9" opacity=".6"></path>
+<line x1="270" y1="200" x2="270" y2="188" stroke="#2A2B28" stroke-width="1.5" opacity=".4"></line>
+<line x1="282" y1="212" x2="282" y2="224" stroke="#2A2B28" stroke-width="1.5" opacity=".4"></line>
+<circle class="pl" cx="146" cy="268" r="4" fill="#F2F0EB"></circle></g></svg>

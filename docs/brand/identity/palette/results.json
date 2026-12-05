@@ -1,0 +1,163 @@
+{
+ "hints": [
+  {
+   "bucket": "Work",
+   "name": "cobalt",
+   "L": 0.38,
+   "C": 0.19,
+   "h": 270,
+   "hex": "#222BA5",
+   "initial": "W",
+   "pattern": "horizontal ruled lines",
+   "oklchBack": {
+    "L": 0.3798742688708411,
+    "C": 0.19055467423633898,
+    "H": 270.07705293681624
+   },
+   "sim": {
+    "normal": "#222BA5",
+    "protanopia": "#0044A9",
+    "deuteranopia": "#0037A3",
+    "tritanopia": "#004E65",
+    "achromatopsia": "#3E3E3E"
+   }
+  },
+  {
+   "bucket": "Home",
+   "name": "walnut",
+   "L": 0.482,
+   "C": 0.067,
+   "h": 60.2,
+   "hex": "#7A5536",
+   "initial": "H",
+   "pattern": "square grid",
+   "oklchBack": {
+    "L": 0.4820078807188443,
+    "C": 0.06680752455630272,
+    "H": 60.211148976889866
+   },
+   "sim": {
+    "normal": "#7A5536",
+    "protanopia": "#605833",
+    "deuteranopia": "#696036",
+    "tritanopia": "#844D4D",
+    "achromatopsia": "#5D5D5D"
+   }
+  },
+  {
+   "bucket": "Quality time",
+   "name": "rose garnet",
+   "L": 0.6,
+   "C": 0.155,
+   "h": 2,
+   "hex": "#C75179",
+   "initial": "Q",
+   "pattern": "dots",
+   "oklchBack": {
+    "L": 0.5990691224218984,
+    "C": 0.1548344828708524,
+    "H": 1.7938717861014144
+   },
+   "sim": {
+    "normal": "#C75179",
+    "protanopia": "#676C7A",
+    "deuteranopia": "#868276",
+    "tritanopia": "#D74560",
+    "achromatopsia": "#7A7A7A"
+   }
+  },
+  {
+   "bucket": "Fitness",
+   "name": "acid",
+   "L": 0.82,
+   "C": 0.17,
+   "h": 113,
+   "hex": "#C6CF2F",
+   "initial": "F",
+   "pattern": "diagonal lines, 45°",
+   "oklchBack": {
+    "L": 0.8210596427175408,
+    "C": 0.17025400272322233,
+    "H": 112.9358249465616
+   },
+   "sim": {
+    "normal": "#C6CF2F",
+    "protanopia": "#DFC500",
+    "deuteranopia": "#DFC83E",
+    "tritanopia": "#D4C2B2",
+    "achromatopsia": "#C7C7C7"
+   }
+  },
+  {
+   "bucket": "Meditation",
+   "name": "white",
+   "L": 1,
+   "C": 0,
+   "h": 0,
+   "hex": "#FFFFFF",
+   "initial": "M",
+   "pattern": "none (plain white: an absence)",
+   "oklchBack": {
+    "L": 0.9999999934735462,
+    "C": 3.7273995535192846e-8,
+    "H": null
+   },
+   "sim": {
+    "normal": "#FFFFFF",
+    "protanopia": "#FFFFFF",
+    "deuteranopia": "#FFFFFF",
+    "tritanopia": "#FFFFFF",
+    "achromatopsia": "#FFFFFF"
+   }
+  },
+  {
+   "bucket": "Spirituality",
+   "name": "moss",
+   "L": 0.66,
+   "C": 0.125,
+   "h": 136,
+   "hex": "#6EA353",
+   "initial": "S",
+   "pattern": "vertical lines",
+   "oklchBack": {
+    "L": 0.6592350029230293,
+    "C": 0.12444085434523332,
+    "H": 135.96465865855748
+   },
+   "sim": {
+    "normal": "#6EA353",
+    "protanopia": "#A8984C",
+    "deuteranopia": "#A09458",
+    "tritanopia": "#6D9E90",
+    "achromatopsia": "#959595"
+   }
+  }
+ ],
+ "page": "#BDBEB9",
+ "pageSim": {
+  "normal": "#BDBEB9",
+  "protanopia": "#BFBDB9",
+  "deuteranopia": "#BFBDB9",
+  "tritanopia": "#BEBDBC",
+  "achromatopsia": "#BDBDBD"
+ },
+ "conditions": [
+  "normal",
+  "protanopia",
+  "deuteranopia",
+  "tritanopia",
+  "achromatopsia"
+ ],
+ "minPairwise": {
+  "normal": 20.639884485043446,
+  "protanopia": 16.397158812392274,
+  "deuteranopia": 15.152638226442399,
+  "tritanopia": 15.873134256750864,
+  "achromatopsia": 9.704457174799206
+ },
+ "flags": [
+  "Work / Home under achromatopsia: ΔE00 10.6",
+  "Home / Quality time under achromatopsia: ΔE00 11.2",
+  "Quality time / Spirituality under achromatopsia: ΔE00 9.7"
+ ]
+}

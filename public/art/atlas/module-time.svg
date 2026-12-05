@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Time module</title><style>.gr{animation:gr 4s linear infinite}@keyframes gr{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(96px);opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><line x1="176" y1="116" x2="336" y2="116" stroke="#3A4150" stroke-width="3" stroke-linecap="round"></line>
+<line x1="176" y1="396" x2="336" y2="396" stroke="#3A4150" stroke-width="3" stroke-linecap="round"></line>
+<path d="M190,120 C190,190 238,234 250,250 C238,266 190,310 190,392" fill="none" stroke="#B0ADB0" stroke-width="2.5"></path>
+<path d="M322,120 C322,190 274,234 262,250 C274,266 322,310 322,392" fill="none" stroke="#B0ADB0" stroke-width="2.5"></path>
+<path d="M206,166 Q256,150 306,166 C298,210 270,236 256,250 C242,236 214,210 206,166 Z" fill="#8E8F8A" fill-opacity=".28"></path>
+<path d="M204,390 Q256,336 308,390 Z" fill="#111111" fill-opacity=".32"></path>
+<circle class="gr" cx="256" cy="254" r="3.5" fill="#8E8F8A"></circle></g></svg>

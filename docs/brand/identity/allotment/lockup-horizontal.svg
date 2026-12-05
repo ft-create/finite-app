@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 327 112.5">
+  <title>Finite, horizontal lockup</title>
+  <rect x="18.75" y="18.75" width="35.95" height="75" fill="#111111"/><rect x="60.7" y="18.75" width="33.05" height="28.7" fill="#111111"/><rect x="60.7" y="52.96" width="33.05" height="40.79" fill="#111111"/><g transform="translate(123.75 22.25) scale(1) translate(-3 -32)"><path d="M13 100V44L22 35H28M3 59H26M38 100V56M58.5 100V59H78.5L87.5 68V100M108 100V56M127.5 44V88L136.5 97H142.5M117.5 59H140.5M154.5 77.5H184.5V68L175.5 59H163.5L154.5 68V88L163.5 97H183.5" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"/><rect x="35" y="44" width="6" height="6" fill="#111111"/><rect x="105" y="44" width="6" height="6" fill="#111111"/></g>
+</svg>

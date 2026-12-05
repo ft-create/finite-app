@@ -1,0 +1,65 @@
+/* Gul — colour. Gold is the sun and nothing else. Green means a prayer was
+   noted and nothing else. A lapse is earth. There is no red in this product. */
+:root {
+  /* Night — the room you look out from */
+  --pn-void:        #030507;
+  --pn-page:        #05080A;
+  --pn-surface:     #0A0F0E;
+  --pn-card:        #0E1513;
+  --pn-line:        #1C2723;
+  --pn-line-soft:   #16211E;
+  --pn-line-strong: #2A3630;
+
+  /* Sun — the only warm light in the system */
+  --pn-sun:         #E9B366;
+  --pn-sun-high:    #FFF7E6;
+  --pn-sun-pale:    #F5D6A6;
+  --pn-dusk:        #DE8B52;
+  --pn-dawn:        #B4693F;
+
+  /* Living — a noted prayer, and nothing else */
+  --pn-leaf:        #7CD9A6;
+  --pn-leaf-late:   #4E6558;
+  --pn-stem:        #2C4238;
+
+  /* Earth — a lapse. Never red, never alarming */
+  --pn-wilt:        #4A3A31;
+  --pn-wilt-line:   #6B3B30;
+  --pn-wilt-text:   #E3C0B4;
+
+  /* Parchment — type */
+  --pn-ink:         #F7F3EA;
+  --pn-ink-2:       #F2EDE3;
+  --pn-ink-3:       #C9C6BE;
+  --pn-muted:       #8E8B82;
+  --pn-label:       #6E7B74;
+  --pn-faint:       #4E5E58;
+
+  /* Night disc — Isha through to first light. The same circle, never a crescent */
+  --pn-night-disc:  #9AA6AE;
+
+  /* Literals the product repeats inline, named so they stop being literals */
+  --pn-primary-face:  #EAE2D5;  /* the one filled button */
+  --pn-pill-line:     #26383B;
+  --pn-pill-text:     #8C9A90;
+  --pn-on-tint:       rgba(124,217,166,.12);
+  --pn-on-tint-soft:  rgba(124,217,166,.08);
+  --pn-on-tint-faint: rgba(124,217,166,.05);
+  --pn-on-line:       rgba(124,217,166,.4);
+  --pn-on-text:       #DFF3E7;
+
+  /* Semantic aliases */
+  --bg-page:      var(--pn-page);
+  --bg-surface:   var(--pn-surface);
+  --bg-card:      var(--pn-card);
+  --border-card:  var(--pn-line);
+  --border-control: var(--pn-line-strong);
+  --text-title:   var(--pn-ink);
+  --text-body:    var(--pn-ink-2);
+  --text-prose:   var(--pn-ink-3);
+  --text-muted:   var(--pn-muted);
+  --text-label:   var(--pn-label);
+  --text-faint:   var(--pn-faint);
+  --accent-sun:   var(--pn-sun);
+  --state-noted:  var(--pn-leaf);
+}

@@ -1,0 +1,27 @@
+/* Gul — the solar ramp. Eleven stops interpolated by the sun's REAL altitude,
+   computed rather than chosen. The setting sun runs warmer than the rising sun
+   at the same angle, because dusk should not look like dawn. */
+:root {
+  --gul-sunn40: #2A263A;  /* -40° dead of night */
+  --gul-sunn30: #563642;  /* -30° the sky begins to lift */
+  --gul-sunn22: #96463E;  /* -22° Fajr / Isha — deep rose */
+  --gul-sunn14: #BA543A;  /* -14° twilight */
+  --gul-sunn5:  #D66434;  /*  -5° first light */
+  --gul-sun1:   #E27836;  /*   1° the disc on the horizon */
+  --gul-sun8:   #EB9446;  /*   8° low sun */
+  --gul-sun20:  #F2B864;  /*  20° mid morning */
+  --gul-sun40:  #F9DE9E;  /*  40° high */
+  --gul-sun58:  #FDF1D2;  /*  58° near noon */
+  --gul-sun70:  #FFFBEE;  /*  70° meridian, white */
+
+  --gul-ramp: linear-gradient(92deg, var(--gul-sunn5), var(--gul-sun20) 58%, var(--gul-sun58)); /* @kind other */
+}
+
+/* Aperture sky, keyed to altitude — not to a theme.
+   alt > 26 day · > 8 afternoon · > 0 horizon (rise/set differ) · > -11 twilight · else night */
+.pn-sky-day       { background: linear-gradient(180deg, #4E82AC 0%, #9FBFD4 52%, #E4D6BE 100%); }
+.pn-sky-afternoon { background: linear-gradient(180deg, #5F82A6 0%, #BCAE96 58%, #E9BE87 100%); }
+.pn-sky-rise      { background: linear-gradient(180deg, #2C3856 0%, #AE6741 60%, #E9B366 100%); }
+.pn-sky-set       { background: linear-gradient(180deg, #2A2C4C 0%, #9E4E3F 58%, #DE8B52 100%); }
+.pn-sky-twilight  { background: linear-gradient(180deg, #0D1424 0%, #312848 54%, #66313A 100%); }
+.pn-sky-night     { background: linear-gradient(180deg, #04070E 0%, #091120 60%, #0F1A26 100%); }

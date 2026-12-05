@@ -1,0 +1,120 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "example-glob": {
+      "name": "example-glob",
+      "severity": "moderate",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 900003,
+          "name": "example-glob",
+          "dependency": "example-glob",
+          "title": "Synthetic moderate: ReDoS",
+          "url": "https://github.com/advisories/GHSA-0000-0000-0003",
+          "severity": "moderate",
+          "cwe": [],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<2.0.0"
+        }
+      ],
+      "effects": [],
+      "range": "<9.9.9",
+      "nodes": [
+        "node_modules/example-glob"
+      ],
+      "fixAvailable": true
+    },
+    "example-color": {
+      "name": "example-color",
+      "severity": "low",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 900004,
+          "name": "example-color",
+          "dependency": "example-color",
+          "title": "Synthetic low: information exposure",
+          "url": "https://github.com/advisories/GHSA-0000-0000-0004",
+          "severity": "low",
+          "cwe": [],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<1.0.5"
+        }
+      ],
+      "effects": [],
+      "range": "<9.9.9",
+      "nodes": [
+        "node_modules/example-color"
+      ],
+      "fixAvailable": true
+    },
+    "example-parser": {
+      "name": "example-parser",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 900002,
+          "name": "example-parser",
+          "dependency": "example-parser",
+          "title": "Synthetic high: prototype pollution",
+          "url": "https://github.com/advisories/GHSA-0000-0000-0002",
+          "severity": "high",
+          "cwe": [],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<3.0.1"
+        }
+      ],
+      "effects": [
+        "example-loader"
+      ],
+      "range": "<9.9.9",
+      "nodes": [
+        "node_modules/example-parser"
+      ],
+      "fixAvailable": true
+    },
+    "example-loader": {
+      "name": "example-loader",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        "example-parser"
+      ],
+      "effects": [],
+      "range": "<9.9.9",
+      "nodes": [
+        "node_modules/example-loader"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 1,
+      "moderate": 1,
+      "high": 2,
+      "critical": 0,
+      "total": 4
+    },
+    "dependencies": {
+      "prod": 1,
+      "dev": 10,
+      "optional": 0,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 10
+    }
+  }
+}

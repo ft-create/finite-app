@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>Your Finite account is ready</title>
+</head>
+<!--
+  There are no personal variables in this file, and that is the design.
+
+  The only placeholders are {{appUrl}}, {{privacyUrl}} and {{replyTo}} —
+  three constants. There is nowhere to interpolate a date of birth, a
+  weight, a lifestyle answer or a lifespan figure, because the way that
+  rule gets broken is not malice but a future "your personalised summary"
+  patch. Adding one would mean adding a placeholder, which is a visible
+  act in a reviewed file rather than a quiet one.
+
+  Table layout and inline styles because email clients are what they are.
+  Everything degrades to legible text if the styles are stripped.
+-->
+<body style="margin:0;padding:0;background:#BDBEB9;">
+  <div style="display:none;font-size:1px;color:#BDBEB9;max-height:0;overflow:hidden;">An account carries your information between your own devices. Finite still works without one.</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#BDBEB9;">
+    <tr>
+      <td align="center" style="padding:40px 16px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#C7C8C3;border:1px solid #A8A9A4;border-radius:20px;">
+          <tr>
+            <td style="padding:34px 32px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="padding-right:11px;vertical-align:middle;">
+                    <img src="https://finite.example.com/icons/finite-allotment-192.png" width="34" height="34" alt="Finite" style="display:block;border-radius:9px;border:0;">
+                  </td>
+                  <td style="vertical-align:middle;">
+                    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#1D1E1C;">Finite</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:26px 32px 0;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:26px;line-height:1.25;color:#111111;">Your account is ready.</div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:16px 32px 0;">
+              <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#2A2B28;">
+                An account exists for one reason: to carry your own information between your own devices. Finite still works with no account at all, and every view works offline.
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:22px 32px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#BDBEB9;border:1px solid #A8A9A4;border-radius:14px;">
+                <tr>
+                  <td style="padding:18px 20px;">
+                    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#44453F;padding-bottom:9px;">What syncs</div>
+                    <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.65;color:#3B3C39;">
+                      Only the answers you have actually entered. Fields you never touched are not uploaded, and are not sent as blanks either.
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:0 20px 18px;">
+                    <div style="border-top:1px solid #A8A9A4;padding-top:16px;">
+                      <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#44453F;padding-bottom:9px;">What never happens</div>
+                      <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.65;color:#3B3C39;">
+                        Nothing you enter is used to advertise to you, sold, shared with another person, or used to train a model. There are no social features and no shared collections.
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:22px 32px 0;">
+              <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:13px;line-height:1.7;color:#3B3C39;">
+                You can delete your cloud data and close your account at any time from Settings — separately from the copy held on each device, so removing one never surprises you by removing the other.
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:26px 32px 0;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="border:1px solid #74756F;border-radius:999px;">
+                    <a href="{{appUrl}}" style="display:inline-block;padding:13px 30px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#111111;text-decoration:none;">Open Finite</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:28px 32px 32px;">
+              <div style="border-top:1px solid #A8A9A4;padding-top:18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11.5px;line-height:1.7;color:#44453F;">
+                You are receiving this once, because an account was created with this address. Finite sends no other email — there is no newsletter to leave.<br><br>
+                <a href="{{privacyUrl}}" style="color:#111111;text-decoration:none;">What is stored, and how to delete it</a><br>
+                Questions or a deletion request: <a href="mailto:{{replyTo}}" style="color:#111111;text-decoration:none;">{{replyTo}}</a>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "finite",
+  "version": "2.0.0",
+  "description": "Finite \u2014 a material view of a human life. Local-first PWA with optional cloud sync.",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 4173 --directory public",
+    "test": "npm run test:unit && node test/prerequisites.test.js && node test/contrast.test.cjs && node test/page-weight.test.cjs",
+    "test:weight": "node test/page-weight.test.cjs",
+    "test:contrast": "node test/contrast.test.cjs",
+    "test:health": "node test/health-guardrails.test.js",
+    "test:rules": "firebase emulators:exec --only firestore --project finite-rules-test \"node test/rules.test.js\"",
+    "test:functions": "node --test functions/test/*.test.js",
+    "test:audit": "node scripts/check-advisories.cjs",
+    "emulators": "firebase emulators:start",
+    "deploy": "npm test && firebase deploy --only hosting,firestore:rules",
+    "deploy:hosting": "firebase deploy --only hosting",
+    "deploy:rules": "firebase deploy --only firestore:rules",
+    "deploy:functions": "firebase deploy --only functions:sendWelcomeEmail,functions:onEmailEvent,functions:onAccessRequestedEmail,functions:onAccessApprovedEmail,functions:onFocusSessionWritten,functions:onIronCadePreferencesWritten,functions:pullIronCadeMinutesDaily,functions:receiveDenWork",
+    "test:measure": "node test/measure.test.js",
+    "test:hosting": "node test/hosting-headers.test.js",
+    "test:tables": "node test/life-tables.test.js",
+    "test:email": "node test/welcome-email.test.js",
+    "test:atlas": "node test/atlas-platform.test.js",
+    "test:unit": "node test/hosting-headers.test.js && node test/welcome-email.test.js && node test/measure.test.js && node test/life-tables.test.js && node test/health-guardrails.test.js && node test/atlas-platform.test.js && node --test test/ironcade-sync.test.cjs test/sync-weeks.test.cjs test/sync-reflections.test.cjs test/erase-ironcade.test.cjs test/access-ui.test.cjs test/comparison.test.js test/designbrief.test.js test/monthly-backup.test.js test/delete-confirm-first.test.js test/icons.test.js test/number-format-cache.test.js test/document-a11y.test.cjs test/format-locale.test.cjs && node --test test/allotment.test.mjs test/rebrand-sweep.test.js && npm run test:perspectives && npm run test:three && npm run test:focus && node --test test/tests-wired.test.mjs test/deploy-by-name.test.cjs test/disclosure.test.cjs test/runtime-pins.test.cjs test/workflows-manual-only.test.cjs test/dependency-advisories.test.cjs test/advisory-gate.test.cjs",
+    "test:comparison": "node --test test/comparison.test.js test/designbrief.test.js",
+    "test:perspectives": "node --test test/perspectives-models.test.mjs test/perspectives-ui.test.mjs",
+    "test:three": "node --test test/three-*.test.mjs",
+    "test:focus": "node --test test/focus-store.test.mjs test/focus-week.test.mjs test/focus-ui.test.mjs test/freetime-periods.test.mjs test/freetime-ui.test.mjs test/den-work.test.mjs",
+    "release": "bash scripts/release.sh"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.0.0",
+    "jsdom": "^30.1.3",
+    "playwright": "^1.64.1"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.6"
+  }
+}

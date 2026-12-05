@@ -1,0 +1,4 @@
+/* Gul ships two Google-hosted families. The product loads them from the
+   Google Fonts CDN exactly as below — there are no self-hosted binaries in
+   the source repo, so none are vendored here. */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap");

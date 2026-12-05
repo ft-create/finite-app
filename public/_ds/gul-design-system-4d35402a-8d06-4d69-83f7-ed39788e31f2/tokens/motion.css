@@ -1,0 +1,18 @@
+/* Gul — the motion law. Two families, never mixed.
+   The sun is LINEAR 600ms: it does not accelerate for anybody and it moves
+   whether or not the app is open. A petal is EASED 760ms: it answers a
+   person, so it moves like one — and only when a prayer is noted. */
+:root {
+  --pn-ease:      cubic-bezier(.22, 1, .36, 1); /* @kind other */
+  --pn-ease-sun:  linear; /* @kind other */
+  --pn-dur-tap:   180ms; /* @kind other */
+  --pn-dur-sun:   600ms; /* @kind other */
+  --pn-dur-grow:  760ms; /* @kind other */
+  --pn-dur-heal:  1000ms; /* @kind other */
+  --pn-dur-flare: 620ms; /* @kind other */
+  --pn-dur-dome:  1600ms; /* @kind other */
+  --pn-stagger:   200ms; /* @kind other */  /* splash — petals open one at a time, 3.0s total */
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --pn-dur-grow: 1ms; /* @kind other */ --pn-dur-heal: 1ms; /* @kind other */ --pn-dur-flare: 1ms; /* @kind other */ --pn-dur-dome: 1ms; /* @kind other */ }
+}

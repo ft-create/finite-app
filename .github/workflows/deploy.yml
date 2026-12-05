@@ -1,0 +1,149 @@
+# ── Finite — manual backup release ────────────────────────────────────
+# Tests and deploys run locally, through scripts/release.sh. This workflow
+# does not run on push, pull request or a schedule. Someone starts it by
+# hand from the Actions tab. It runs the same gate as release.sh and, when
+# the repository variables below are set, deploys Hosting and Firestore
+# rules. test/workflows-manual-only.test.cjs fails if an automatic trigger
+# is added back.
+#
+# AUTHENTICATION: keyless, via Workload Identity Federation. Set these
+# repository variables before the deploy step can succeed. None of them
+# belong in the source tree:
+#   FIREBASE_PROJECT_ID
+#   WORKLOAD_IDENTITY_PROVIDER
+#   FIREBASE_DEPLOY_SERVICE_ACCOUNT
+# There is no service-account JSON key in this repository.
+name: Deploy Finite
+
+on:
+  workflow_dispatch:        # ← the only trigger: run by hand from the Actions tab
+    inputs:
+      compare_ref:
+        description: 'Commit the service-worker VERSION check compares against (the last release)'
+        required: false
+        default: 'HEAD~1'
+        type: string
+      deploy:
+        description: 'Deploy Hosting and Firestore rules after the tests pass'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write           # ← required to mint the OIDC token for Google
+
+concurrency:
+  group: finite-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # F-006: a precached file changed -> the service worker VERSION must move.
+      # Compares against the commit given as input (default: the previous one).
+      - name: Service worker version moves with the shell
+        run: node test/sw-version-moves.mjs "${{ inputs.compare_ref || 'HEAD~1' }}"
+
+      # Guard: the repo must still be pointed at Finite. A wrong .firebaserc
+      # is exactly how a deploy lands in someone else's project.
+      - name: Verify deploy target
+        run: |
+          TARGET=$(node -p "JSON.parse(require('fs').readFileSync('.firebaserc','utf8')).projects.default")
+          echo "Target project: $TARGET"
+          if [ "${{ inputs.deploy }}" != "false" ]; then
+            test -n "$TARGET" && test "$TARGET" != "your-firebase-project" || { echo "::error::Set .firebaserc to your Firebase project before deploying"; exit 1; }
+          fi
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      # Production functions still include a first-generation trigger, which uses Node 22.
+      # Verify that package on its actual runtime before switching to the test SDK runtime.
+      - name: Install functions deps
+        run: npm --prefix functions ci --no-audit --no-fund
+      - name: Functions tests
+        run: npm run -s test:functions
+
+      # Firebase 13 and rules-unit-testing 6 require Node >=24.12 in the test harness.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24.19.0'
+
+      # §101: the audit runs before the deploy, not after it.
+      #
+      # `npm ci`, not `npm install`, and package-lock.json is committed.
+      # This repo had no lockfile, so every run re-resolved the whole tree
+      # from the registry. That was survivable while the only dev
+      # dependency was Playwright; adding the Firebase packages for the
+      # rules tests took the step from 24 seconds to over 11 minutes, at
+      # which point it had to be cancelled. From the lockfile the same
+      # install takes about 6 seconds.
+      #
+      # Reproducibility is the better reason. A pipeline that deploys to
+      # production should install the versions that were tested, not
+      # whatever the registry resolves on the morning it runs.
+      - name: Install test deps
+        run: npm ci --no-audit --no-fund
+
+      # The install skips npm's audit for speed; this is the audit
+      # (scripts/check-advisories.cjs), in both trees (root and functions).
+      # Owner, 2026-12-02: a critical or high advisory fails the run;
+      # moderate, low and info are printed as warnings and let through.
+      # It also fails if npm audit cannot reach the registry. The 12
+      # advisories cleared 2026-12-02 are pinned offline in npm test.
+      - name: Dependency advisories
+        run: npm run -s test:audit
+
+      - name: Install Chromium for the acceptance suite
+        run: npx playwright install --with-deps chromium
+
+      # The functions' own suite: the IronCade bridge state machine and
+      # payload, the cost ceiling (maxInstances on every export) and the
+      # by-name deploy list. test/tests-wired.test.mjs fails if any test
+      # file under test/, functions/test/ or security/ is left out of
+      # package.json and this workflow. This workflow tests functions, it
+      # does not deploy them: functions deploy from scripts/release.sh, by
+      # name.
+      - name: Approval lifecycle and interface
+        run: node --test test/access-*.test.cjs
+
+      - name: Acceptance suite
+        run: npm test
+
+      # The rules guarding a date of birth, a diabetes status and now a
+      # sleep and alcohol answer were being DEPLOYED by the step below and
+      # never tested — test/rules.test.js existed, was never run by CI, and
+      # could not even run from a clean checkout because the two Firebase
+      # test packages were missing from package.json. Both are fixed; this
+      # step is the gate. A rules regression now blocks the deploy instead
+      # of shipping with it.
+      #
+      # emulators:exec starts the Firestore emulator, runs the suite, and
+      # tears it down, exiting non-zero if anything failed. It needs Java,
+      # which ubuntu-latest already has.
+      - name: Firestore rules
+        run: npx --yes firebase-tools@13 emulators:exec --only firestore --project finite-rules-test "node test/rules.test.js && node --test security/access-approval.test.mjs"
+
+      # Keyless auth. Mints a short-lived token from GitHub's OIDC identity.
+      # Only main deploys. workflow_dispatch can be started on any branch,
+      # and without the ref check a hand-run on an unreviewed branch would
+      # have shipped that branch's rules and site to production.
+      - id: auth
+        name: Authenticate to Google Cloud
+        if: inputs.deploy != false && github.ref == 'refs/heads/main'
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ vars.FIREBASE_PROJECT_ID }}
+          workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.FIREBASE_DEPLOY_SERVICE_ACCOUNT }}
+
+      - name: Deploy hosting and Firestore rules
+        if: inputs.deploy != false && github.ref == 'refs/heads/main'
+        run: npx --yes firebase-tools@13 deploy --only hosting,firestore:rules --project "${{ vars.FIREBASE_PROJECT_ID }}" --non-interactive

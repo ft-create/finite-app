@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Red blood cell</title><style>.rc{transform-box:fill-box;transform-origin:center;animation:rc 6.5s cubic-bezier(.22,1,.36,1) infinite}@keyframes rc{0%,100%{transform:rotate(0deg) translateY(0)}33%{transform:rotate(2.2deg) translateY(-4px)}66%{transform:rotate(-1.8deg) translateY(3px)}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><g class="rc"><g transform="rotate(-16 256 256)">
+<ellipse cx="256" cy="256" rx="166" ry="102" fill="#C77D7A" fill-opacity=".14" stroke="#8E8F8A" stroke-width="2.5"></ellipse>
+<ellipse cx="256" cy="256" rx="88" ry="48" fill="none" stroke="#8E8F8A" stroke-width="2" opacity=".3"></ellipse>
+<ellipse cx="256" cy="256" rx="56" ry="28" fill="#5E5F5A" fill-opacity=".18" stroke="#8E8F8A" stroke-width="2" opacity=".55"></ellipse>
+</g></g></g></svg>

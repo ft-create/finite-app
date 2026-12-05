@@ -1,0 +1,50 @@
+{
+  "auditReportVersion": 2,
+  "vulnerabilities": {
+    "example-parser": {
+      "name": "example-parser",
+      "severity": "high",
+      "isDirect": false,
+      "via": [
+        {
+          "source": 900002,
+          "name": "example-parser",
+          "dependency": "example-parser",
+          "title": "Synthetic high: prototype pollution",
+          "url": "https://github.com/advisories/GHSA-0000-0000-0002",
+          "severity": "high",
+          "cwe": [],
+          "cvss": {
+            "score": 0,
+            "vectorString": null
+          },
+          "range": "<3.0.1"
+        }
+      ],
+      "effects": [],
+      "range": "<9.9.9",
+      "nodes": [
+        "node_modules/example-parser"
+      ],
+      "fixAvailable": true
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 1,
+      "critical": 0,
+      "total": 1
+    },
+    "dependencies": {
+      "prod": 1,
+      "dev": 10,
+      "optional": 0,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 10
+    }
+  }
+}

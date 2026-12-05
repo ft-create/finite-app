@@ -1,0 +1,32 @@
+/* Gul — type. Two families, one job each.
+   Instrument Serif  prayer names, times, titles — anything read slowly.
+   DM Sans           every interface element, prose, numerals.
+   No Arabic script is set anywhere in this system. */
+:root {
+  --pn-display: 'Instrument Serif', Georgia, serif; /* @kind font */
+  --pn-ui:      'DM Sans', system-ui, sans-serif; /* @kind font */
+
+  --font-display: var(--pn-display);
+  --font-ui:      var(--pn-ui);
+
+  --pn-size-hero:   62px;   /* display, line-height 1.02, tracking -.015em */
+  --pn-size-now:    52px;   /* display, the current prayer name */
+  --pn-size-h2:     34px;   /* display, sheet titles */
+  --pn-size-title:  27px;   /* display, modal titles */
+  --pn-size-h3:     23px;   /* display, sub-heads and month titles */
+  --pn-size-quote:  25px;   /* display italic, ayah translation */
+  --pn-size-row:    19px;   /* display, timetable prayer name */
+  --pn-size-ap:     20px;   /* display, aperture phase */
+  --pn-size-body:   13.5px; /* line-height 1.7 */
+  --pn-size-ui:     12.5px;
+  --pn-size-label:  11px;   /* uppercase, letter-spacing .22em */
+  --pn-size-tip:    9.5px;  /* petal labels, letter-spacing .16em */
+
+  --pn-track-label:    .22em;
+  --pn-track-wordmark: .16em;
+  --pn-track-tip:      .16em;
+  --pn-track-meta:     .2em;
+
+  --pn-lh-body:    1.7; /* @kind other */
+  --pn-lh-quiet:   1.55; /* @kind other */
+}

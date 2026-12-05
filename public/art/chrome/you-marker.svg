@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>You are here</title><style>.hp{transform-box:fill-box;transform-origin:center;animation:hp 4s cubic-bezier(.22,1,.36,1) infinite}@keyframes hp{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.6);opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><circle class="hp" cx="256" cy="256" r="122" fill="#8E8F8A"></circle>
+<circle cx="256" cy="256" r="88" fill="#8E8F8A" stroke="#8E8F8A" stroke-width="3"></circle>
+<g fill="none" stroke="#0C0E13" stroke-width="10" stroke-linecap="round">
+<circle cx="256" cy="212" r="18"></circle>
+<path d="M226,246 Q256,236 286,246"></path>
+<line x1="256" y1="244" x2="256" y2="288"></line>
+<line x1="256" y1="288" x2="238" y2="316"></line><line x1="256" y1="288" x2="274" y2="316"></line></g></g></svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Finite thumbnail t22 (D): Two non-parallel cuts: three pieces, none equal, no centre.</title>
+  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#000"/><rect x="12" y="12" width="76" height="76" fill="#fff"/><path d="M27.6 2L50.4 98M41 60.2L100 32.3" fill="none" stroke="#000" stroke-width="9" stroke-linecap="square"/></mask><rect width="100" height="100" fill="#111111" mask="url(#m)"/>
+</svg>

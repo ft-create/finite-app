@@ -1,0 +1,22 @@
+/* Gul — radii, padding, tap targets. Nothing here is snapped to a 4px grid;
+   these are the values the product actually uses. */
+:root {
+  --pn-r-card:  24px;
+  --pn-r-panel: 24px;
+  --pn-r-well:  16px;
+  --pn-r-place: 18px;  /* place / account cards */
+  --pn-r-input: 14px;
+  --pn-r-seg:   14px;  /* segmented toggle */
+  --pn-r-mark:  13px;  /* timetable mark button */
+  --pn-r-hit:   11px;  /* search result row */
+  --pn-r-cell:  10px;  /* history month cell */
+  --pn-r-pill:  999px;
+
+  --pn-pad-card: 30px;
+  --pn-gap:      22px;
+  --pn-tap:      44px;
+
+  --pn-page-x:  clamp(20px, 5vw, 56px); /* @kind spacing */
+  --pn-sheet-w: 860px; /* @kind other */
+  --pn-today-w: 1460px; /* @kind other */
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>To Andromeda</title><style>.h1{animation:hh 7s cubic-bezier(.22,1,.36,1) infinite}.h2{animation:hh 7s cubic-bezier(.22,1,.36,1) -3.5s infinite}@keyframes hh{0%,100%{opacity:.45}50%{opacity:.9}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><line x1="298" y1="196" x2="216" y2="314" stroke="#8E8F8A" stroke-width="1.5" stroke-dasharray="2 10" opacity=".3"></line>
+<path d="M224,306 L214,316 L228,318" fill="none" stroke="#8E8F8A" stroke-width="1.5" opacity=".3"></path>
+<g transform="translate(160,368) rotate(-24) scale(0.8)">
+<ellipse class="h1" cx="0" cy="0" rx="66" ry="28" fill="#111111"></ellipse>
+<ellipse cx="0" cy="0" rx="17" ry="8" fill="#111111" fill-opacity=".25" stroke="#111111" stroke-width="2"></ellipse>
+<path d="M-16,-4 C-46,-14 -62,-6 -70,6" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"></path>
+<path d="M16,4 C46,14 62,6 70,-6" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"></path></g><g transform="translate(352,144) rotate(-18) scale(1.05)">
+<ellipse class="h2" cx="0" cy="0" rx="66" ry="28" fill="#111111"></ellipse>
+<ellipse cx="0" cy="0" rx="17" ry="8" fill="#111111" fill-opacity=".25" stroke="#111111" stroke-width="2"></ellipse>
+<path d="M-16,-4 C-46,-14 -62,-6 -70,6" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"></path>
+<path d="M16,4 C46,14 62,6 70,-6" fill="none" stroke="#111111" stroke-width="2" stroke-dasharray="1 6" stroke-linecap="round"></path></g></g></svg>

@@ -1,0 +1,127 @@
+{
+  "name": "Finite",
+  "short_name": "Finite",
+  "description": "A week is 168 hours and some are spoken for. Finite budgets the hours you get to choose, and shows where they went.",
+  "id": "./",
+  "start_url": "./#week",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#BDBEB9",
+  "theme_color": "#BDBEB9",
+  "categories": [
+    "lifestyle",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icons/finite-allotment-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/finite-allotment-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/finite-allotment-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/finite-allotment-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./share/screenshot-wide-landing.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "This week: free hours, intended and lived"
+    },
+    {
+      "src": "./share/screenshot-wide-atlas.png",
+      "sizes": "1440x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Time: where the week went"
+    },
+    {
+      "src": "./share/screenshot-narrow-landing.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "This week: free hours, intended and lived"
+    },
+    {
+      "src": "./share/screenshot-narrow-atlas.png",
+      "sizes": "780x1688",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Time: where the week went"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "This week",
+      "short_name": "This week",
+      "description": "Free hours, intended and lived",
+      "url": "./#week",
+      "icons": [
+        {
+          "src": "./icons/finite-allotment-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Log",
+      "short_name": "Log",
+      "description": "A timer, or add hours",
+      "url": "./#log",
+      "icons": [
+        {
+          "src": "./icons/finite-allotment-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Recaps",
+      "short_name": "Recaps",
+      "description": "Quarter, six months and year",
+      "url": "./#recaps",
+      "icons": [
+        {
+          "src": "./icons/finite-allotment-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Models",
+      "short_name": "Models",
+      "description": "Life, scale, money and health",
+      "url": "./#models",
+      "icons": [
+        {
+          "src": "./icons/finite-allotment-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

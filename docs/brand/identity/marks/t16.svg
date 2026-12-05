@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Finite thumbnail t16 (C): Six units (six buckets), one still open.</title>
+  <rect x="14" y="14" width="32" height="22" fill="#111111"/><rect x="14" y="40" width="32" height="22" fill="#111111"/><rect x="14" y="66" width="32" height="22" fill="#111111"/><rect x="54" y="14" width="32" height="22" fill="#111111"/><rect x="54" y="40" width="32" height="22" fill="#111111"/><path d="M57 69h26v16h-26Z" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter"/>
+</svg>

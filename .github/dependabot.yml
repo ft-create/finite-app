@@ -1,0 +1,31 @@
+# Monthly dependency updates (start-up ready J4/B6). Dependabot opens PRs;
+# nothing tests, merges or deploys them by itself (owner, 2026-12-01:
+# GitHub Actions are a manual backup). Check a PR branch out and run
+# `npm test` locally, or start Deploy Finite from the Actions tab with
+# deploy = false.
+# Majors of the Firebase server SDKs (firebase-admin 13+, firebase-functions
+# 6+) change behaviour and are reviewed by hand, not auto-grouped.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      dev-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: "/functions"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      functions-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly

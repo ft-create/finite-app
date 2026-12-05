@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>One hundred — a single note</title><style>.gl{animation:gl 6s linear infinite}@keyframes gl{0%,100%{opacity:0}12%{opacity:.14}24%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><rect x="106" y="176" width="300" height="160" rx="10" fill="#D1A06E" fill-opacity=".03" stroke="#D1A06E" stroke-width="2.5"></rect>
+<rect x="120" y="190" width="272" height="132" rx="6" fill="none" stroke="#D1A06E" stroke-width="1.5" opacity=".5"></rect>
+<ellipse cx="256" cy="256" rx="52" ry="40" fill="none" stroke="#D1A06E" stroke-width="2"></ellipse>
+<ellipse cx="256" cy="256" rx="36" ry="27" fill="none" stroke="#D1A06E" stroke-width="1.5" opacity=".5"></ellipse>
+<circle cx="146" cy="216" r="10" fill="none" stroke="#D1A06E" stroke-width="1.5" opacity=".6"></circle><circle cx="146" cy="216" r="3.5" fill="#D1A06E" opacity=".4"></circle>
+<circle cx="366" cy="216" r="10" fill="none" stroke="#D1A06E" stroke-width="1.5" opacity=".6"></circle><circle cx="366" cy="216" r="3.5" fill="#D1A06E" opacity=".4"></circle>
+<circle cx="146" cy="296" r="10" fill="none" stroke="#D1A06E" stroke-width="1.5" opacity=".6"></circle><circle cx="146" cy="296" r="3.5" fill="#D1A06E" opacity=".4"></circle>
+<circle cx="366" cy="296" r="10" fill="none" stroke="#D1A06E" stroke-width="1.5" opacity=".6"></circle><circle cx="366" cy="296" r="3.5" fill="#D1A06E" opacity=".4"></circle>
+<g stroke="#D1A06E" stroke-width="1" opacity=".35"><line x1="136" y1="246" x2="192" y2="246"></line><line x1="136" y1="256" x2="192" y2="256"></line><line x1="136" y1="266" x2="192" y2="266"></line><line x1="320" y1="246" x2="376" y2="246"></line><line x1="320" y1="256" x2="376" y2="256"></line><line x1="320" y1="266" x2="376" y2="266"></line></g>
+<rect class="gl" x="106" y="176" width="300" height="160" rx="10" fill="#F2F0EB" opacity="0"></rect></g></svg>

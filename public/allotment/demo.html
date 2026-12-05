@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Allotment demo</title>
+<link rel="icon" href="../icons/finite-allotment.svg?v=allotment" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css">
+<style>
+  /* Not linked from the app. A bench for <finite-allotment>: example hours only. */
+  :root{--page:#BDBEB9;--surface:#C7C8C3;--line:#9C9D98;--ink:#111111;--muted:#3B3C39;--label:#44453F}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 'Hanken Grotesk',system-ui,sans-serif;padding:24px 16px 48px}
+  main{max-width:880px;margin:0 auto;display:grid;gap:28px}
+  h1{font-size:28px;font-weight:500;margin:0}
+  h2{font:500 11px/1.4 'Hanken Grotesk',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--label);margin:0 0 12px}
+  p{margin:0;color:var(--muted);max-width:60ch}
+  .stage{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+  @media(max-width:720px){.stage{grid-template-columns:1fr}}
+  .big{--allotment-size:min(360px,100%);width:min(360px,100%)}
+  .controls{display:flex;flex-wrap:wrap;gap:8px}
+  button{font:500 14px 'Hanken Grotesk',sans-serif;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid #74756F;background:var(--surface);color:var(--ink);cursor:pointer}
+  button[aria-pressed="true"]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+  button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  .out{font:400 13px/1.5 'IBM Plex Mono',monospace;color:var(--muted)}
+  .row{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .header{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--surface)}
+  .header finite-allotment{--allotment-size:24px}
+</style>
+<script type="module" src="./allotment.mjs?v=allotment"></script>
+</head>
+<body>
+<main>
+  <header><h1>The living Allotment</h1><p>The square is this week's free hours. Example hours, made up.</p></header>
+
+  <section class="stage" aria-label="Dialogue size, 360 px">
+    <finite-allotment id="big" class="big" free="46" committed="122"
+      intention='{"work":4,"home":8,"quality":14,"fitness":5,"meditation":2,"spirituality":3}'
+      parts='{"work":9,"home":9,"quality":8,"fitness":2,"meditation":1,"spirituality":2}'></finite-allotment>
+    <div style="display:grid;gap:14px">
+      <div class="controls">
+        <button type="button" id="replay">Replay the week</button>
+        <button type="button" id="detail" aria-pressed="false">Six buckets</button>
+        <button type="button" id="finish" aria-pressed="false">Close the week</button>
+        <button type="button" id="log">Log 2 h Quality time</button>
+      </div>
+      <p class="out" id="out" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section aria-label="Header size">
+    <h2>Header, 24 px (small cut)</h2>
+    <div class="header"><finite-allotment id="small" free="46"
+      parts='{"work":9,"home":9,"quality":8,"fitness":2,"meditation":1,"spirituality":2}'></finite-allotment><span>This week</span></div>
+  </section>
+
+  <section aria-label="Still">
+    <h2>The still frame (icons, brand)</h2>
+    <div class="row">
+      <finite-allotment still style="--allotment-size:96px"></finite-allotment>
+      <finite-allotment still style="--allotment-size:48px"></finite-allotment>
+      <finite-allotment still size="small" style="--allotment-size:24px"></finite-allotment>
+      <finite-allotment style="--allotment-size:96px" free="46" parts='{}'></finite-allotment>
+      <span class="out">last: nothing logged yet (open)</span>
+    </div>
+  </section>
+</main>
+<script type="module">
+  await customElements.whenDefined('finite-allotment');
+  const big = document.getElementById('big');
+  const small = document.getElementById('small');
+  const out = document.getElementById('out');
+  const show = () => { out.textContent = big.getAttribute('aria-label'); };
+  show();
+  document.getElementById('replay').onclick = () => { big.replay(); show(); };
+  document.getElementById('detail').onclick = (e) => {
+    big.detail = !big.detail; e.currentTarget.setAttribute('aria-pressed', String(big.detail)); show();
+  };
+  document.getElementById('finish').onclick = (e) => {
+    const on = !big.finished; big.finished = on ? 'work' : null;
+    e.currentTarget.setAttribute('aria-pressed', String(on)); show();
+  };
+  document.getElementById('log').onclick = () => {
+    const p = { ...big.parts, quality: big.parts.quality + 2 };
+    big.parts = p; small.parts = p; show();
+  };
+</script>
+</body>
+</html>

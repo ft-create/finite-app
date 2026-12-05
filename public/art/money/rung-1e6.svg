@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>One million — waist height</title><style>.gl{animation:gl 6s linear infinite}@keyframes gl{0%,100%{opacity:0}12%{opacity:.14}24%{opacity:0}}.hm{animation:hm 6s cubic-bezier(.22,1,.36,1) infinite}@keyframes hm{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><line x1="88" y1="420" x2="424" y2="420" stroke="#292E3A" stroke-width="2"></line><polygon points="196,344 238,323 178,293 136,314" fill="#D1A06E" fill-opacity=".07" stroke="#D1A06E" stroke-width="2"></polygon><polygon points="196,344 136,314 136,390 196,420" fill="#D1A06E" fill-opacity=".03" stroke="#D1A06E" stroke-width="2"></polygon><polygon points="196,344 238,323 238,399 196,420" fill="#D1A06E" fill-opacity=".05" stroke="#D1A06E" stroke-width="2"></polygon><line x1="196" y1="394" x2="136" y2="364" stroke="#D1A06E" stroke-width="1" opacity=".22"></line><line x1="196" y1="394" x2="238" y2="373" stroke="#D1A06E" stroke-width="1" opacity=".22"></line><line x1="196" y1="368" x2="136" y2="338" stroke="#D1A06E" stroke-width="1" opacity=".22"></line><line x1="196" y1="368" x2="238" y2="347" stroke="#D1A06E" stroke-width="1" opacity=".22"></line><polygon class="gl" points="196,344 238,323 178,293 136,314" fill="#F2F0EB" opacity="0"></polygon><g class="hm" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round">
+<circle cx="348" cy="263.0" r="13.0"></circle>
+<path d="M325.0,283.0 Q348,274.0 371.0,283.0"></path>
+<line x1="325.0" y1="283.0" x2="320.0" y2="341.0"></line>
+<line x1="371.0" y1="283.0" x2="376.0" y2="341.0"></line>
+<line x1="338.0" y1="283.0" x2="341.5" y2="339.0"></line>
+<line x1="358.0" y1="283.0" x2="354.5" y2="339.0"></line>
+<line x1="342.0" y1="341.0" x2="341.5" y2="420"></line>
+<line x1="354.0" y1="341.0" x2="354.5" y2="420"></line></g></g></svg>

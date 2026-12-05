@@ -1,0 +1,29 @@
+{
+  "advisories": {
+    "900005": {
+      "id": 900005,
+      "module_name": "example-legacy",
+      "severity": "moderate",
+      "title": "Synthetic moderate (npm 6 shape)",
+      "url": "https://github.com/advisories/GHSA-0000-0000-0005",
+      "github_advisory_id": "GHSA-0000-0000-0005"
+    },
+    "900006": {
+      "id": 900006,
+      "module_name": "example-legacy-two",
+      "severity": "critical",
+      "title": "Synthetic critical (npm 6 shape)",
+      "url": "https://github.com/advisories/GHSA-0000-0000-0006",
+      "github_advisory_id": "GHSA-0000-0000-0006"
+    }
+  },
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "high": 0,
+      "critical": 1
+    }
+  }
+}

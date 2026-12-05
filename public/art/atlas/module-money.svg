@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img"><title>Money module</title><style>.g0{animation:gg 6s linear -0s infinite}.g1{animation:gg 6s linear -2s infinite}.g2{animation:gg 6s linear -4s infinite}@keyframes gg{0%,100%{opacity:0}12%{opacity:.16}24%{opacity:0}}@media (prefers-reduced-motion: reduce){*{animation:none !important}}</style><g aria-hidden="true"><line x1="96" y1="372" x2="416" y2="372" stroke="#292E3A" stroke-width="2"></line>
+<rect x="116" y="346" width="72" height="26" fill="#D1A06E" fill-opacity=".05" stroke="#D1A06E" stroke-width="2.5"></rect>
+<rect x="220" y="290" width="72" height="82" fill="#D1A06E" fill-opacity=".05" stroke="#D1A06E" stroke-width="2.5"></rect>
+<rect x="324" y="128" width="72" height="244" fill="#D1A06E" fill-opacity=".05" stroke="#D1A06E" stroke-width="2.5"></rect>
+<rect class="g0" x="116" y="346" width="72" height="8" fill="#F2F0EB" opacity="0"></rect>
+<rect class="g1" x="220" y="290" width="72" height="8" fill="#F2F0EB" opacity="0"></rect>
+<rect class="g2" x="324" y="128" width="72" height="8" fill="#F2F0EB" opacity="0"></rect></g></svg>
